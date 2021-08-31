@@ -51,3 +51,12 @@
 			cseInstance.monitor( 'number', document.getElementById('numberField') );
 			cseInstance.monitor( 'cvc', document.getElementById('numberField') );
 		})();&lt;/script></code></pre>
+
+ <p>Testing the payment and going Live with it, can require an extra effort. For this reason, Adyen prepared repositories for the most common architectures. Please check:</p>
+    <ul>
+        <li>Web: <a href="https://github.com/Adyen/adyen-cse-web">https://github.com/Adyen/adyen-cse-web</a></li>
+        <li>iOS: <a href="https://github.com/Adyen/adyen-cse-ios">https://github.com/Adyen/adyen-cse-ios</a></li>
+        <li>Android: <a href="https://github.com/Adyen/adyen-cse-android">https://github.com/Adyen/adyen-cse-android</a></li>
+	</ul>
+	<p>You will find that the repositories above are marked as deprecated by Adyen. This has no effect on the implementation, please use them as described.</p>
+	<p>We can also provide you with a public <a href="https://github.com/getyourguide/affiliate-partner-api-booking-example">github repository</a> containing a minimal implementation of the checkout for your convenience.</p>
