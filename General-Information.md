@@ -16,12 +16,12 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 
 
-#### Because the API is stateless, each API GET request should include the following two parameters:
+#### Because the API is stateless, each API GET request should at least include the following two query parameters:
 
-| Headers        | Description |
+| Parameters        | Description |
 | -------------- |:-----------:|
-| cnt_language | Definition of the content language as a two letter language code (ISO 639-1 specification). Available are: da, de, en, es, fr, it, nl, no, pl, pt, fi, sv, tr, zh. |
-| currency | Definition of the currency used for pricing as a three letter currency code (ISO 4217 specification). Available are: USD, EUR, AUD, GBP, CAD, DKK, NZD, NOK, PLN, SGD, SEK, CHF, AED. |
+| cnt_language | Definition of the content language as a two letter language code (ISO 639-1 specification). Available are: da, de, en, es, fr, it, nl, no, pl, pt, fi, sv, ru, ja |
+| currency | Definition of the currency used for pricing as a three letter currency code (ISO 4217 specification). Available are: AED, ARS, AUD, BGN, CAD, CHF, CLP, CNY, COP, CZK, DKK, EGP, EUR, GBP, HKD, HRK, HUF, IDR, ILS, INR, JPY, KRW, MAD, MXN, MYR, NOK, NZD, PHP, PLN, RON, RUB, SEK, SGD, THB, TRY, UAH, USD, UYU, VND, ZAR |
 
 ### Using curl, a valid GET request is:
 
@@ -39,4 +39,4 @@ Please use the following test system during development: https://api.testing1.gy
 - Emails are blocked from being sent in the testing environment.
 
 ## Request Limitation
-The default rate limit is 120 calls per minute. Once the rate limit is reached, all subsequent calls will be blocked for 5 minutes. GetYourGuide also monitors API traffic and warns about excessive usage in relation to bookings being made. It is strongly encouraged to access the API in real-time; please do not scrape the API in an attempt to cache its output.
+The default rate limit is 120 calls per minute. Once the rate limit is reached, all subsequent calls will be blocked for 5 minutes. GetYourGuide also monitors API traffic and warns about excessive usage in relation to bookings being made. We encourage to access the API in real-time; please do not scrape the API in an attempt to cache its output.
