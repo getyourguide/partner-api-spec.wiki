@@ -1,4 +1,3 @@
-# Access levels:
 The API has different levels, controlling the access to the information or the ability to POST bookings. If you are unsure about your level, you can call the `/{version}/configuration/privileges` endpoint.
 
 ## Endpoints
