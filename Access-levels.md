@@ -47,3 +47,11 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/tours/{tour_id}  |
 |  | /{version}/tours/{tour_id}/availabilities |
 |  | /{version}/tours/{tour_id}/options  |
+
+## Formatting parameter
+Some GET requests have the option to pass the query parameter `preformatted`, which controls the amount of information returned from the API.
+| Level        | Available formatting options |
+| :-------------- |:-----------|
+| **BASIC/LIMITED_READ** | teaser  |
+| **READ** | teaser, full, home |
+| **BOOKING** | teaser, full, home |
