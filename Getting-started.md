@@ -6,7 +6,7 @@ It has a RESTful interface and uses the JSON media format. Access is secured via
 The base URL for accessing version 1 of the API is: https://api.getyourguide.com/1/. Configuration information, such as compatibility with the current client, can be accessed at: https://api.getyourguide.com/configuration/1.
 
 
-#### Two headers are required to be passed with each request:
+**Two headers are required to be passed with each request:**
 
 | Headers        | Description |
 | -------------- |:-----------:|
@@ -15,14 +15,14 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 
 
-#### Because the API is stateless, each API GET request should at least include the following two query parameters:
+**Because the API is stateless, each API GET request should at least include the following two query parameters:**
 
 | Parameters        | Description |
 | -------------- |:-----------:|
 | cnt_language | Definition of the content language as a two letter language code (ISO 639-1 specification). Available are: da, de, en, es, fr, it, nl, no, pl, pt, fi, sv, ru, ja |
 | currency | Definition of the currency used for pricing as a three letter currency code (ISO 4217 specification). Available are: AED, ARS, AUD, BGN, CAD, CHF, CLP, CNY, COP, CZK, DKK, EGP, EUR, GBP, HKD, HRK, HUF, IDR, ILS, INR, JPY, KRW, MAD, MXN, MYR, NOK, NZD, PHP, PLN, RON, RUB, SEK, SGD, THB, TRY, UAH, USD, UYU, VND, ZAR |
 
-### Using curl, a valid GET request is:
+**Using curl, a valid GET request is:**
 
 `curl -H "Accept: application/json" -H "X-ACCESS-TOKEN: [YOUR TOKEN]" -X GET "https://api.getyourguide.com/1/tours/62484?cnt_language=en&currency=USD"`
 
