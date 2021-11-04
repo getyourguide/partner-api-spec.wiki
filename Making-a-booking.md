@@ -125,3 +125,5 @@ This URL links to the activity detail page on the GetYourGuide marketplace. It i
 ### Option 2: Booking and checkout via the API
 
 While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only **tour options**. Think of tours as a "generic" product and of tour options as the discrete products we can book. Knowing that we now have to look up the available tour options for out tour id. For that we hit the corresponding [**/tours/{tours_id}/options**](/{version}/tours/{tour_id}/options) endpoint.
+
+...TBC
