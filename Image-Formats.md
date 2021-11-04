@@ -1,4 +1,3 @@
-<h1>Format ID</h1>
 	<p>The API delivers image URLs with a placeholder for the image format. Simply replace <em>[format_id]</em> with one of the numbers below.</p>
 	<p><code>tour_img-311437-[format_id].jpg</code> ➔ <code>tour_img-311437-131.jpg</code></p>
 	<h2>Commonly Used Image Formats</h2>
