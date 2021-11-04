@@ -1,11 +1,11 @@
-We use the client side encryption method from Adyen for our API payments. For the test system, you can use our dummy credit card information to perform a payment.
+We use the client side encryption method from Adyen for our API payments. Please note that it is not possible to use any other payment provider with our API. For the test system, you can use our dummy credit card information to perform a payment.
 
-* ### Test Card 1
+* Test Card 1
     * Credit Card Number: 5555 4444 3333 1111
     * CVC: 737
     * Expiration Date: 03/2030
 
-* ### Test Card 2 (enforces 3D Secure)
+* Test Card 2 (enforces 3D Secure)
     * Credit Card Number: 6771 8309 9999 1239
     * CVC: 737
     * Expiration Date: 03/2030
