@@ -1,4 +1,3 @@
-# GetYourGuide Partner API OpenAPI Specifications
 This GetYourGuide Partner API provides access to GetYourGuide’s marketplace for tours and activities. 
 It has a RESTful interface and uses the JSON media format. Access is secured via SSL and an API access token.
 
