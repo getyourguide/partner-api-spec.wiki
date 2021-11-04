@@ -1,3 +1,3 @@
-[[Getting started]]
-    [[Getting started#Connecting to the API]]
+[[Getting-started]]
+    [[Getting-started#Connecting-to-the-API]]
  
