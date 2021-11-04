@@ -1,2 +1,3 @@
 [[Getting started]]
-+ [TEST](https://github.com/getyourguide/partner-api-spec/wiki/Image-Formats)
+ [[Getting started#Connecting to the API]]
+ 
