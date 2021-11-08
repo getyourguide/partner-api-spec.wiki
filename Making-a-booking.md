@@ -288,24 +288,13 @@ Our customer chooses the first time slot at `2021-12-26T11:00:00`, since there i
 
 As a response we get the pricing objects for this tour option. There is the possibility for multiple pricing objects in a single tour option, notice that `pricing[]` is an array. This is why you need the `pricing_id` from the **/options/{option_id}/availabilities** endpoint, to select the correct one for the given time slot. Within a single pricing object we have we have different pricing categories. Pricing categories are basically PAX types (e.g. Adults, Children, Seniors ...). In this case we only have one option, Adults for a `retail_price` of 29 €. The `retail_price` and `net_price` are related like so:
 
-$$
-\begin{align*}
-  net\_price = retail\_price \cdot \frac{100 - your\_commission\_rate}{100}
-\end{align*}
-$$
+* `net_price` = `retail_price` x (100 - `your_commission_rate`)/100
 
 Now we are almost ready to place our first booking into a cart. We only need to note down the pricing `category_id` `781254` and calculate the discounted price (yes, we really have to do that ... ):
 
-$$
-\begin{align*}
-  price = retail\_price \cdot \frac{100 - discount}{100}
-\end{align*}
-$$
-$$
-\begin{align*}
-  \Rightarrow price = 29 \cdot \frac{100 - 20}{100} = 28.20~€
-\end{align*}
-$$
+
+* `price` = `retail_price` x (100 - discount)/100
+
 
 ### Posting a booking
 
