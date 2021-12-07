@@ -1,4 +1,4 @@
-We use the client side encryption method from Adyen for our API payments. Please note that it is not possible to use any other payment provider with our API. For the test system, you can use our dummy credit card information to perform a payment.
+We use the client side encryption method from Adyen for our API payments. Please note that it is not possible to use any other payment provider with our API. For the test system, you can use our dummy credit card information to perform a payment. Note that the name of the credit card holder is arbitrary for the cards below, but still needs to be passed to the Adyen encryption script.
 
 * Test Card 1
     * Credit Card Number: 5555 4444 3333 1111
