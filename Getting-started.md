@@ -27,7 +27,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 `curl -H "Accept: application/json" -H "X-ACCESS-TOKEN: [YOUR TOKEN]" -X GET "https://api.getyourguide.com/1/tours/62484?cnt_language=en&currency=USD"`
 
 ## Test System
-Please use the following test system during development: https://api.testing1.gygtest.com.
+Please use the following test system during development: https://api.testing20.gygtest.com.
 
 - Test data can be sent to the system (e.g. bookings). The system database gets reset periodically.
 - Emails are blocked from being sent in the testing environment.
