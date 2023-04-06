@@ -3,8 +3,11 @@
 For creating (POST) a booking, you need to fetch the following information for the request body:
 
 - **option_id**: query from `/tours/[tourId]/options`
-- **start_time**: query from `/options/[optionId]/availabilities`
-- **retail_price and pricing categories**: query from `/options/[optionId]/pricings`
+- **start_time**: query from `/options/[optionId]/availabilities` (Deprecated)
+- **date_time**: query from `/tours/[tourId]/price-breakdown` (ETA 01.05.2023)
+- **retail_price and pricing categories**: query from `/options/[optionId]/pricings` (Deprecated)
+- **retail_price and pricing categories**: query from `/tours/[tourId]/price-breakdown` (ETA 01.05.2023)
+
 
 Then use the above information to write the body of the POST request @ **/bookings**.
 
@@ -216,7 +219,7 @@ This object defines additional information which needs to be passed in the `POST
 
 So for this tour option there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
 
-### Selecting the time slot and price
+### Selecting the time slot and price (Deprecated)
 
 Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". To fetch the availabilities we call the [**/options/{option_id}/availabilities**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetAvailabilities) endpoint:
 
@@ -366,9 +369,206 @@ For a successful booking we get the following response:
 
 In case anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
 
+### Selecting the time slot and price (ETA 01.05.2023)
+
+Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". 
+
+To fetch the availabilities we call the [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) endpoint:
+
+* `https://api.getyourguide.com/1/tours/66985/availability?cnt-language=en`
+
+And get this response:
+```json
+{
+	"tour_id": 66985,
+	"participants_range": {
+		"min": 1,
+		"max": 20
+	},
+	"categories": [
+		{
+			"ticket_category": "adult",
+			"name": "Adults",
+			"age_range": {
+				"min": 1,
+				"max": 20
+			},
+			"independently_bookable": true
+		}
+	],
+	"addons": [
+		{
+			"id": 1934,
+			"name": "Free drinks",
+			"max_quantity": 10
+		}
+	],
+	"available_dates": [
+		{
+			"date": "2023-03-16"
+		},
+		{
+			"date": "2023-03-17"
+		}
+	],
+	"update_timestamp": "2023-01-23T04:56:07"
+}
+```
+The available dates and categories for a tour can be found in the payload above. In the example provided, the customer can select for the given tour only **adult** as the available ticket category and the dates **"2023-03-16"** or **"2023-03-17"** as available dates (We will provide you with all available dates for a tour over the next 16 months).
+Additionally, customers can select an add-on for the tour (e.g., Add-on “Free drinks” with id: 1934).
+
+Once the customer has selected all the elements they wish to book, we can determine the final retail price as well as the price breakdown by sending a request to [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint:
+
+* `https://api.getyourguide.com/1/tours/66985/price-breakdown`
+
+After sending the request, the API will respond with a detailed breakdown of the final retail price for all available time slots grouped by tour option. Each time slot will include the total retail price in **price_summary** if a valid pricing configuration is found or a specific unavailability reason in **unavailability_reason** if the tour option cannot be booked at that particular time slot with the configuration provided.
+
+Example of pricing configuration found:
+
+```json
+{
+	"options": [
+		{
+			"id": 265866,
+			"opening_hours": [
+				{
+					"from": "14:00",
+					"to": "18:00"
+				}
+			],
+			"time_slots": [
+				{
+					"date_time": "2023-03-24T00:00:00",
+					"price_breakdown": {
+						"price_summary": {
+							"retail_price": 100,
+							"currency": "EUR"
+						},
+						"individuals": [
+							{
+								"independently_bookable": true,
+								"max_age": 99,
+								"min_age": 13,
+								"price": {
+									"retail_price": 25,
+									"currency": "EUR"
+								},
+								"quantity": 4,
+								"category_id": 1,
+								"ticket_category": "adult"
+							}
+						]
+					},
+					"vacancies": 20
+				}
+			]
+		}
+	]
+}
+```
+
+If a valid pricing configuration is found, we will have all the necessary inputs to proceed with the booking. These inputs include the **category_id** delivered in the price breakdown and the **quantity** of participants for which the price is calculated. 
+In the example above,  we calculate the total price for 4 adults. So, the **category_id**: 1 is for the ‘adult’ ticket category, and **quantity**: 4 is for the number of participants requested.
+
+Additionally, the payload received from [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint may include information regarding any discounts available for the tour option. In this case, the discount percentage does not need to be applied to the retail price in **price_summary.retail_price** as the API is already calculating it. Instead, the **price_summary.retail_price** can be directly introduced in the next stage (/bookings POST endpoint)
+
+### Considerations when retrieving time slot and price.
+
+If the price configuration is not found, we will provide an **unavailability_reason** payload, exposing why a valid pricing configuration couldn’t be found. So the customer needs to readjust the input parameters to retrieve a valid pricing configuration.
+
+```json
+{
+	"options": [
+		{
+			"id": 265866,
+			"opening_hours": [
+				{
+					"from": "10:00",
+					"to": "18:00"
+				}
+			],
+			"time_slots": [
+				{
+					"date_time": "2023-03-08T00:00:00",
+					"unavailability_reason": {
+						"reason_group": "no_availability"
+					},
+					"vacancies": 20
+				}
+			]
+		}
+	]
+}
+```
+
+If a valid pricing configuration is found, the calculated price will always be linked to the number of participants and the time slot. Different total retail prices may be calculated depending on the time slot. (e.g., for the same tour option, time slots may have different prices. because it might be that one timeslot has a discount and the other doesn't. In that case, the **retail_price** will be different).
+
+Booking a group:
+
+When the ticket category for an activity is "group" (from **/tours/{tour_id}/availability**), the retail price associated with it must be calculated by introducing the group participants explicitly in the next step. For instance, if we want a group of 8 adults and 2 children, we should input the following information in the second endpoint:
+
+```json
+{
+	"base_data": {
+		"currency": "USD"
+	},
+	"data": {
+		"date": "2023-09-01",
+		"participants": {
+			"adult": 8,
+			"child": 2
+		}
+	}
+}
+```
+
+The API will calculate the total price (price_summary.retail_price) based on the number of participants entered and reflect it in the **"group_breakdown"** and **"additional_pax_breakdown"** structures, e.g.:
+
+
+```json
+{
+	"options": [
+		{
+			"id": 731278,
+			"time_slots": [
+				{
+					"date_time": "2023-12-21T09:00:00",
+					"price_breakdown": {
+						"price_summary": {
+							"retail_price": 1377,
+							"currency": "EUR"
+						},
+						"groups": [
+							{
+								"additional_pax_breakdown": {
+									"price": {
+										"retail_price": 172,
+										"currency": "EUR"
+									},
+									"quantity": 4,
+									"ticket_category": "group"
+								},
+								"group_breakdown": {
+									"max_group_size": 4,
+									"price": {
+										"retail_price": 689,
+										"currency": "EUR"
+									},
+									"quantity": 4,
+									"ticket_category": "group"
+								}
+							}
+						]
+					}...
+```
+Note: If the **additional_pax_breakdown** structure exists, it indicates that the number of participants introduced exceeds the maximum number of participants allowed for a flat price. As a result, a breakdown of additional pricing per participant is provided. In the example above, the **additional_pax_breakdown.price.retail_price** is 172 EUR, representing the participant price for participants outside the group flat calculation.
+
+The total retail price is calculated as follows: Total retail price = 1377 EUR = (172 EUR x 4 = pax_breakdown) + (689 EUR group_breakdown).
+
+
 ### Some final remarks
 
-In your first booking of a session a new cart gets created for a new booking. You can add more bookings to the same cart by passing the the `shopping_cart_id` in the POST @ /bookings request, as part of the `booking` object.
+In your first booking of a session a new cart gets created for a new booking. You can add more bookings to the same cart by passing the `shopping_cart_id` in the POST @ /bookings request, as part of the `booking` object.
 
 You may pass the additional string parameter `external_reference_id` as part of the bookable object. This string will be attached to the booking and is available in your analytics. A use case for this field would be to pass your internal booking reference number.
 
