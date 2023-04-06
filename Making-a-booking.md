@@ -493,7 +493,8 @@ The API will calculate the total price (`price_summary.retail_price`) based on t
 ```
 Note: If the `additional_pax_breakdown` structure exists, it indicates that the number of participants introduced exceeds the maximum number of participants allowed for a flat price. As a result, a breakdown of additional pricing per participant is provided. In the example above, the `additional_pax_breakdown.price.retail_price` is 172 EUR, representing the participant price for participants outside the group flat calculation.
 
-The total retail price is calculated as follows: **Total retail price = 1377 EUR = (172 EUR x 4 = pax_breakdown) + (689 EUR group_breakdown)**.
+The total retail price is calculated as follows: 
+`Total retail price = 1377 EUR = (172 EUR x 4 = pax_breakdown) + (689 EUR group_breakdown).`
 
 ### Posting a booking
 
