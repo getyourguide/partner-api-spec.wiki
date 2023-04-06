@@ -19,12 +19,14 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
-|  | /{version}/options/{option_id}/pricings  |
-|  | /{version}/options/{option_id}/availabilities  |
+|  | /{version}/options/{option_id}/pricings **(Deprecated)**  |
+|  | /{version}/options/{option_id}/availabilities **(Deprecated)**  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
-|  | /{version}/tours/{tour_id}/availabilities |
+|  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
+|  | /{version}/tours/{tour_id}/availability **(ETA 01.05.2023)** |
+|  | /{version}/tours/{tour_id}/price-breakdown **(ETA 01.05.2023)** |
 |  | /{version}/tours/{tour_id}/options  |
 
 | Level        | Available Endpoints |
@@ -39,12 +41,14 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
-|  | /{version}/options/{option_id}/pricings  |
-|  | /{version}/options/{option_id}/availabilities  |
+|  | /{version}/options/{option_id}/pricings **(Deprecated)**  |
+|  | /{version}/options/{option_id}/availabilities **(Deprecated)**  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
-|  | /{version}/tours/{tour_id}/availabilities |
+|  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
+|  | /{version}/tours/{tour_id}/availability **(ETA 01.05.2023)** |
+|  | /{version}/tours/{tour_id}/price-breakdown **(ETA 01.05.2023)** |
 |  | /{version}/tours/{tour_id}/options  |
 
 ## Formatting parameter
