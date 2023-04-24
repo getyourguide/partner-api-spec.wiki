@@ -220,7 +220,7 @@ This object defines additional information which needs to be passed in the `POST
 So for this tour option there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
 
 
-### Selecting the time slot and price (ETA 01.05.2023)
+### Selecting the time slot and price (ETA 02.05.2023)
 
 Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". 
 
