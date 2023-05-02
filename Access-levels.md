@@ -25,8 +25,8 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
 |  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
-|  | /{version}/tours/{tour_id}/availability **(ETA 02.05.2023)** |
-|  | /{version}/tours/{tour_id}/price-breakdown **(ETA 02.05.2023)** |
+|  | /{version}/tours/{tour_id}/availability |
+|  | /{version}/tours/{tour_id}/price-breakdown |
 |  | /{version}/tours/{tour_id}/options  |
 
 | Level        | Available Endpoints |
@@ -47,8 +47,8 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
 |  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
-|  | /{version}/tours/{tour_id}/availability **(ETA 02.05.2023)** |
-|  | /{version}/tours/{tour_id}/price-breakdown **(ETA 02.05.2023)** |
+|  | /{version}/tours/{tour_id}/availability |
+|  | /{version}/tours/{tour_id}/price-breakdown |
 |  | /{version}/tours/{tour_id}/options  |
 
 ## Formatting parameter
