@@ -220,7 +220,7 @@ This object defines additional information which needs to be passed in the `POST
 So for this tour option there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
 
 
-### Selecting the time slot and price (ETA 02.05.2023)
+### Selecting the time slot and price
 
 Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". 
 
@@ -354,9 +354,11 @@ If the price configuration is not found, we will provide an `unavailability_reas
 
 If a valid pricing configuration is found, the calculated price will always be linked to the number of participants and the time slot. Different total retail prices may be calculated depending on the time slot. (e.g., for the same tour option, time slots may have different prices. because it might be that one timeslot has a discount and the other doesn't. In that case, the `retail_price` will be different).
 
-Booking a group:
+**Booking a group:**
 
-When the ticket category for an activity is "group" (from **/tours/{tour_id}/availability**), the retail price associated with it must be calculated by introducing the group participants explicitly in the next step. For instance, if we want a group of 8 adults and 2 children, we should input the following information in the second endpoint:
+When booking a tour that offers group pricing, the total price of the activity must be calculated based on the number of participants in the group. To calculate the total price, you should first retrieve the available ticket categories for a tour option by calling the endpoint [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability). If the ticket category for the activity is "group", you can then proceed to calculate the total price based on the number of participants in the group.
+
+To calculate the total price, you should make a request to the second endpoint [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) with the following information:
 
 ```json
 {
@@ -373,9 +375,13 @@ When the ticket category for an activity is "group" (from **/tours/{tour_id}/ava
 }
 ```
 
-The API will calculate the total price (`price_summary.retail_price`) based on the number of participants entered and reflect it in the `group_breakdown` and `additional_pax_breakdown` structures, e.g.:
+In this example, the request is for a group of 8 adults and 2 children. The API will calculate the total price based on the number of participants entered and return it in the `price_summary.retail_price` field. The price breakdown for each participant will be reflected in the `group_breakdown` and `additional_pax_breakdown` structures.
 
+It is important to note that any given tour option has either group pricing or individual pricing. They cannot have both at the same time. However, it is possible to mix the two types of options in a single tour. In this case, the categories you receive from the [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) endpoint will reflect the individual pricing configuration since it is more detailed than the group pricing configuration.
 
+If you would like to get pricing for a group at the day-breakdown endpoint, the price breakdown you get is determined by the pricing configuration of the tour option. You should still request the breakdown in the same way, e.g., with `{"adults": 8}`, and the API will use the pricing configuration to determine how the participants will be split into one or more groups.
+
+Example of price breakdown response for a group booking:
 ```json
 {
 	"options": [
