@@ -4,8 +4,8 @@ For creating (POST) a booking, you need to fetch the following information for t
 
 - **option_id**: query from `/tours/[tourId]/options`
 - **date_time**: query from `/tours/[tourId]/price-breakdown`
+- **category_id**: query from `/tours/{tour_id}/price-breakdown`
 - **retail_price**: (Deprecated) This input parameter is no longer required; from now on, we are calculating the best price based on availability.
-
 
 Then use the above information to write the body of the POST request @ **/bookings**.
 
