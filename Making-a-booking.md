@@ -3,17 +3,15 @@
 For creating (POST) a booking, you need to fetch the following information for the request body:
 
 - **option_id**: query from `/tours/[tourId]/options`
-- **start_time**: query from `/options/[optionId]/availabilities` (Deprecated)
-- **date_time**: query from `/tours/[tourId]/price-breakdown` (ETA 01.05.2023)
-- **retail_price and pricing categories**: query from `/options/[optionId]/pricings` (Deprecated)
-- **retail_price and pricing categories**: query from `/tours/[tourId]/price-breakdown` (ETA 01.05.2023)
+- **date_time**: query from `/tours/[tourId]/price-breakdown`
+- **retail_price**: (Deprecated) This input parameter is no longer required; from now on, we are calculating the best price based on availability.
 
 
 Then use the above information to write the body of the POST request @ **/bookings**.
 
 # Step by step
 
-In this guide we will go through the whole booking flow for an imaginary customer. Even though the tutorial will be going into the details, it is not possible to reflect all the possibilities the API provides in it. Please use the [API specs](https://code.getyourguide.com/partner-api-spec/) for further reading.
+In this guide, we will go through the whole booking flow for an imaginary customer. Even though the tutorial will be going into the details, it is not possible to reflect all the possibilities the API provides in it. Please use the [API specs](https://code.getyourguide.com/partner-api-spec/) for further reading.
 
 ## Finding an activity
 
@@ -321,7 +319,7 @@ Example of pricing configuration found:
 If a valid pricing configuration is found, we will have all the necessary inputs to proceed with the booking. These inputs include the `category_id` delivered in the price breakdown and the `quantity` of participants for which the price is calculated. 
 In the example above,  we calculate the total price for 4 adults. So, the `category_id`: 1 is for the ‘adult’ ticket category, and `quantity`: 4 is for the number of participants requested.
 
-Additionally, the payload received from [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint may include information regarding any discounts available for the tour option. In this case, the discount percentage does not need to be applied to the retail price in `price_summary.retail_price` as the API is already calculating it. Instead, the `price_summary.retail_price` can be directly introduced in the next stage (/bookings POST endpoint)
+Additionally, the payload received from [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint may include information regarding any discounts available for the tour option. In this case, the discount percentage does not need to be applied to the retail price in `price_summary.retail_price` as the API is already calculating it.
 
 ### Considerations when retrieving time slot and price.
 
@@ -377,7 +375,7 @@ To calculate the total price, you should make a request to the second endpoint [
 
 In this example, the request is for a group of 8 adults and 2 children. The API will calculate the total price based on the number of participants entered and return it in the `price_summary.retail_price` field. The price breakdown for each participant will be reflected in the `group_breakdown` and `additional_pax_breakdown` structures.
 
-It is important to note that any given tour option has either group pricing or individual pricing. They cannot have both at the same time. However, it is possible to mix the two types of options in a single tour. In this case, the categories you receive from the [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) endpoint will reflect the individual pricing configuration since it is more detailed than the group pricing configuration.
+It is important to note that any tour option has either group or individual pricing. They cannot have both at the same time. However, mixing the two types of options in a single tour is possible. In this case, the categories you receive from the [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) endpoint will reflect the individual pricing configuration since it is more detailed than the group pricing configuration.
 
 If you would like to get pricing for a group at the day-breakdown endpoint, the price breakdown you get is determined by the pricing configuration of the tour option. You should still request the breakdown in the same way, e.g., with `{"adults": 8}`, and the API will use the pricing configuration to determine how the participants will be split into one or more groups.
 
@@ -506,25 +504,17 @@ Now we are almost ready to place our first booking into a cart. We only need to 
 
 We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
 
-From (ETA 01.05.2023)
 |Field|Value|Origin|
 |:---|:---|:---|
 |option_id|265866|/tours/{tour_id}/options|
 |date_time|2023-03-24T00:00:00|/tour/{tour_id}/price-breakdown|
 |category_id|1|/tours/{tour_id}/price-breakdown|
-|price_summary.retail_price|28.20|/tours/{tour_id}/price-breakdown|
 
-Deprecated:
-|Field|Value|Origin|
-|:---|:---|:---|
-|option_id|265866|/tours/{tour_id}/options|
-|start_time|2021-12-26T11:00:00|/options/{option_id}/availabilities|
-|category_id|781254|/options/{option_id}/pricings|
-|price|28.20|/options/{option_id}/pricings|
+Deprecation note: From now on, the input parameter `price` in the `https://api.getyourguide.com/1/bookings` endpoint is no longer needed; see schema definition [here](https://code.getyourguide.com/partner-api-spec/#/Bookings/BookingsCreate). We will calculate the best price based on the booking parameters (tour date-time, number of participants, tour option, etc.) 
 
-Additionally we need to pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the name of the array in the `cond_language` object and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
+Additionally, we need to pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the name of the array in the `cond_language` object and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
 
-With this information we can assemble our request body for the POST request:
+With this information, we can assemble our request body for the POST request:
 
 * `https://api.getyourguide.com/1/bookings`
 
@@ -579,7 +569,7 @@ For a successful booking we get the following response:
 }
 ```
 
-In case anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
+If anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
 
 ### Some final remarks
 
