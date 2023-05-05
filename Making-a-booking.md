@@ -507,7 +507,7 @@ We now have all the necessary information to POST a booking. As a reminder, we g
 |Field|Value|Origin|
 |:---|:---|:---|
 |option_id|265866|/tours/{tour_id}/options|
-|date_time|2023-03-24T00:00:00|/tour/{tour_id}/price-breakdown|
+|date_time|2023-03-24T00:00:00|/tours/{tour_id}/price-breakdown|
 |category_id|1|/tours/{tour_id}/price-breakdown|
 |price|23.95|/tours/{tour_id}/price-breakdown|
 
