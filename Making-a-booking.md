@@ -5,7 +5,7 @@ For creating (POST) a booking, you need to fetch the following information for t
 - **option_id**: query from `/tours/[tourId]/options`
 - **date_time**: query from `/tours/[tourId]/price-breakdown`
 - **category_id**: query from `/tours/{tour_id}/price-breakdown`
-- **retail_price**: (Deprecated) This input parameter is no longer required; from now on, we are calculating the best price based on availability.
+- **retail_price**: query from `/tours/{tour_id}/price-breakdown`.
 
 Then use the above information to write the body of the POST request @ **/bookings**.
 
@@ -509,8 +509,8 @@ We now have all the necessary information to POST a booking. As a reminder, we g
 |option_id|265866|/tours/{tour_id}/options|
 |date_time|2023-03-24T00:00:00|/tour/{tour_id}/price-breakdown|
 |category_id|1|/tours/{tour_id}/price-breakdown|
+|price|23.95|/tours/{tour_id}/price-breakdown|
 
-Deprecation note: From now on, the input parameter `price` in the `https://api.getyourguide.com/1/bookings` endpoint is no longer needed; see schema definition [here](https://code.getyourguide.com/partner-api-spec/#/Bookings/BookingsCreate). We will calculate the best price based on the booking parameters (tour date-time, number of participants, tour option, etc.) 
 
 Additionally, we need to pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the name of the array in the `cond_language` object and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
 
