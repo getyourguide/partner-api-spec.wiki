@@ -2,6 +2,7 @@
 
 For creating (POST) a booking, you need to fetch the following information for the request body:
 
+- **tour_id**: query from `/tours/[tourId]` or `/tours`
 - **option_id**: query from `/tours/[tourId]/options`
 - **date_time**: query from `/tours/[tourId]/price-breakdown`
 - **category_id**: query from `/tours/{tour_id}/price-breakdown`
