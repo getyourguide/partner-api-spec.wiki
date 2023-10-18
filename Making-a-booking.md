@@ -19,7 +19,7 @@ In this guide, we will go through the whole booking flow for an imaginary custom
 First of all, let's find an activity our imaginary customer would like to book. There are multiple ways to achieve this, but we will focus on the most basic way here, using the `q` parameter of the [**/tours**](https://code.getyourguide.com/partner-api-spec/#/Tours/ToursQuery) endpoint. In this example, we would like to find an activity in Paris. We know our customer speaks English and wants to pay in Euro. Furthermore we want to look for tours in a specific date range **December 25, 2021 - December 30, 2021** and only display tours with a minimum rating of 4.
 
 With the information above we can now assemble our request URL:
-* `https://api.getyourguide.com/1/tours?q=Paris&date[]=2021-12-25T00:00:00&date[]=2021-12-30T23:59:59&ratig[]=4&cnt_language=en&currency=eur`
+* `https://api.getyourguide.com/1/tours?q=Paris&date[]=2021-12-25T00:00:00&date[]=2021-12-30T23:59:59&rating[]=4&cnt_language=en&currency=eur`
 
 The API will return something like this (added the limit parameter, so the tour array returned is not getting to long):
 
@@ -129,62 +129,86 @@ This URL links to the activity detail page on the GetYourGuide marketplace. It i
 
 ## Option 2 - Booking and checkout via the API
 
-While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}/options**](/tours/{tour_id}/options) endpoint, like so:
+While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}**](/tours/{tour_id}) endpoint, like so:
 
-* `https://www.getyourguide.com/1/tours/66985/options&cnt_language=en&currency=eur`
+* `https://www.getyourguide.com/1/tours/66985&cnt_language=en&currency=eur&preformatted=home`
+
+Ensure you include the parameter `preformatted` with the value `home` when making a request. This parameter allows for the retrieval of a comprehensive tour information composition, encompassing various tour options.
+
+However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](/options/{option_id}) endpoint.
 
 The response will look like this:
 ```json
 {
-    "_metadata": {
-        // ...
-    },
-    "data": {
-        "tour_options": [
-            {
-                "option_id": 265866,
-                "tour_id": 66985,
-                "title": "Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
-                "description": "Tickets for under 18s must be bought on site.",
-                "meeting_point": "Please go directly with your voucher to the entrance of the catacombs.",
-                "duration": 1,
-                "duration_unit": "hour",
-                "cond_language": {
-                    "language_audio": [
-                        "es",
-                        "en",
-                        "fr",
-                        "de"
-                    ],
-                    "language_booklet": [],
-                    "language_live": []
-                },
-                "booking_parameter": [
-                    {
-                        "name": "language",
-                        "mandatory": true
-                    }
-                ],
-                "services": {
-                    "prt": false,
-                    "stl": true,
-                    "wlc": false
-                },
-                "coordinate_type": "exact",
-                "coordinates": {
-                    "lat": 48.83383930000001,
-                    "long": 2.3321611000000075
-                },
-                "price": {
-                    "values": {
-                        "amount": 29
-                    },
-                    "description": "individual"
-                },
-                "free_sale": true
-            }
-        ]
-    }
+	"_metadata": {
+		// ...
+	},
+	"data": {
+		"tours": [
+			{
+				"tour_id": 66985,
+				"tour_code": "deprecated",
+				"cond_language": [
+					"en",
+					"es",
+					"fr",
+					"de"
+				],
+				"title": "Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
+				"abstract": "Skip the cash desk line at the Paris Catacombs. Discover a darker side to the “City of Lights.” Descend beneath the streets of Paris and listen to commentary from your informative audio guide, available in 4 languages.",
+				"bestseller": false,
+				"certified": true,
+				"has_pick_up": false,
+				"overall_rating": 4.4974,
+				"number_of_ratings": 7000,
+				// ...
+				"tour_options": [
+					{
+						"option_id": 265866,
+						"tour_id": 66985,
+						"title": "Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
+						"description": "Tickets for under 18s must be bought on site.",
+						"meeting_point": "Please go directly with your voucher to the entrance of the catacombs.",
+						"duration": 1,
+						"duration_unit": "hour",
+						"cond_language": {
+							"language_audio": [
+								"es",
+								"en",
+								"fr",
+								"de"
+							],
+							"language_booklet": [],
+							"language_live": []
+						},
+						"booking_parameter": [
+							{
+								"name": "language",
+								"mandatory": true
+							}
+						],
+						"services": {
+							"prt": false,
+							"stl": true,
+							"wlc": false
+						},
+						"coordinate_type": "exact",
+						"coordinates": {
+							"lat": 48.83383930000001,
+							"long": 2.3321611000000075
+						},
+						"price": {
+							"values": {
+								"amount": 29
+							},
+							"description": "individual"
+						},
+						"free_sale": true
+					}
+				]
+			}
+		]
+	}
 }
 ```
 
@@ -201,7 +225,7 @@ This particular product only has one tour option, so we will just pick this one.
 ]
 ```
 
-This object defines additional information which needs to be passed in the `POST @ /bookings` request. We can see that for this tour option we need to pick a language. The available languages can be found in the object `cond_language`:
+This object defines additional information that needs to be passed in the `POST @ /bookings` request. We can see that for this tour option we need to pick a language. The available languages can be found in the object `cond_language`:
 
 ```json
 "cond_language": {
@@ -216,7 +240,7 @@ This object defines additional information which needs to be passed in the `POST
 }
 ```
 
-So for this tour option there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
+So for this tour option, there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
 
 
 ### Selecting the time slot and price
