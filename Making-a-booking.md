@@ -129,13 +129,13 @@ This URL links to the activity detail page on the GetYourGuide marketplace. It i
 
 ## Option 2 - Booking and checkout via the API
 
-While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}**](/tours/{tour_id}) endpoint, like so:
+While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}**](https://code.getyourguide.com/partner-api-spec/#/Tours/ToursByIdQuery) endpoint, like so:
 
 * `https://www.getyourguide.com/1/tours/66985&cnt_language=en&currency=eur&preformatted=home`
 
 Ensure you include the parameter `preformatted` with the value `home` when making a request. This parameter allows for the retrieval of a comprehensive tour information composition, encompassing various tour options.
 
-However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](/options/{option_id}) endpoint.
+However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](/options/{option_id}) [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById) endpoint.
 
 The response will look like this:
 ```json
