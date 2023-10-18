@@ -135,7 +135,7 @@ While **Option 1** was easy, it was also pretty boring. So let us now look on th
 
 Ensure you include the parameter `preformatted` with the value `home` when making a request. This parameter allows for the retrieval of a comprehensive tour information composition, encompassing various tour options.
 
-However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](/options/{option_id}) [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById) endpoint.
+However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById) endpoint.
 
 The response will look like this:
 ```json
