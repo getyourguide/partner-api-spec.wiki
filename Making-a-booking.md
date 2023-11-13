@@ -115,13 +115,13 @@ The API will return something like this (added the limit parameter, so the tour 
 }
 ```
 
-Let's say our imaginary customer conveniently would like to book the tour with the id `66985`. Now we have two options, depending on the type (complexity) of your integration:
+Let's say our imaginary customer conveniently would like to book the tour with the ID `66985`. Now we have two options, depending on the type (complexity) of your integration:
 1. The booking and checkout process will happen via the GetYourGuide marketplace
 2. The booking and checkout process will happen via the API
 
 ## Option 1 - Booking and checkout via the GetYourGuide marketplace
 
-For **Option 1** we are basically done. We just redirect the customer to the URL that is provide in the `url` field of the API response, i.e.:
+For **Option 1** we are basically done. We just redirect the customer to the URL that is provided in the `url` field of the API response, i.e.:
 
 * `https://www.getyourguide.com/paris-l16/paris-catacombs-skip-the-line-ticket-t66985/?partner_id=AABBCCDD&psrc=partner_api&currency=EUR`
 
@@ -129,7 +129,7 @@ This URL links to the activity detail page on the GetYourGuide marketplace. It i
 
 ## Option 2 - Booking and checkout via the API
 
-While **Option 1** was easy, it was also pretty boring. So let us now look on the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}**](https://code.getyourguide.com/partner-api-spec/#/Tours/ToursByIdQuery) endpoint, like so:
+While **Option 1** was easy, it was also pretty boring. So let us now look at the more advanced approach of **Option 2**. Even though we have the `tour_id` of the activity our customer, we are not even close to having the information we need to place an actual booking (adding it to a cart). We first have to understand that it not possible to book tours via the API, but only tour options. Think of tours as a "generic" products, and of tour options as the discrete products we can book. In that regard, the actual availability and pricing information is bound to individual tour options. Knowing that we now have to look up the available tour options for our `tour_id`. For that we hit the corresponding [**/tours/{tours_id}**](https://code.getyourguide.com/partner-api-spec/#/Tours/ToursByIdQuery) endpoint, like so:
 
 * `https://www.getyourguide.com/1/tours/66985&cnt_language=en&currency=eur&preformatted=home`
 
@@ -251,7 +251,7 @@ The response will look like this:
 }
 ```
 
-### Booking parameters
+### Booking parameters (Deprecated, please use questions instead).
 
 **Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the ‘questions’ field for specifying booking details.**
 
@@ -294,6 +294,59 @@ So for this tour option, there are audio guides in multiple languages available.
 
 Also, It is important to introduce the `hotel` where we are going to stay during the day (e.g. for an activity with pick-up), as well as answer some questions required by our supplier. (If there is any question, they should be visible inside the `supplier_requested_question` field.
 
+### Questions
+
+The new `questions` property allows you to include relevant questions for which answers are required during the booking process.
+
+Unlike the rigid `booking_parameter` structure, the questions property provides enhanced flexibility for crafting personalized questions, improves user experience through intuitive inquiries, allows easy adjustments as needs change without affecting core code, and offers a future-proof solution that evolves with advancing booking systems.
+
+Let's delve into the four key components that constitute the questions parameter:
+
+1. **booking_questions**: Gather booking-related specifics for the whole group, such as accommodation preferences, medical needs, and more.
+2. **participant_questions**: Collect participant-specific information like dietary restrictions, skill levels, and age, ensuring customized bookings.
+3. **free_text_question**: Capture open-ended responses for information beyond predefined options, enhancing supplier communication.
+4. **conduction_language**: Specify preferred communication languages for effective interaction during the booking process.
+
+To illustrate how structured questions come together, let's explore an example of how these questions will be exposed.
+
+Let’s remember from the example above, a small part of the tour option information from GET [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById) endpoint.
+
+```json
+{
+  "option_id":265866,
+  "title":"Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
+  "questions":{
+    "booking_questions":[
+      {
+        "question":"booking_customer_accommodation",
+        "description":"",
+        "mandatory":true
+      }
+    ],
+    "participant_questions":[
+      {
+        "question":"traveler_dates_of_birth",
+        "description":"Please provide the dates of birth of everyone in your group.",
+        "mandatory":true
+      },
+      {
+        "question":"traveler_names",
+        "description":"Please provide the full names of everyone in your group.",
+        "mandatory":true
+      }
+    ],
+    "free_text_question":{
+      
+    },
+    "conduction_language":{
+      "mandatory":true
+    }
+  }
+}
+```
+
+We see that in order to book successfully this activity, the user needs to answer the three mandatory questions (`booking_customer_accommodation`, `traveler_dates_of_birth`, `traveler_names`) as well as the preferred `conduction_language`.
+We will see how to pass the answer to these questions in the [**Posting a booking**](#posting-a-booking) section of this guide.
 
 ### Selecting the time slot and price
 
