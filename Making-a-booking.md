@@ -253,14 +253,25 @@ The response will look like this:
 
 ### Booking parameters
 
+**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the ‘questions’ field for specifying booking details.**
+
 This particular product only has one tour option, so we will just pick this one. With this `option_id` we can now fetch the availabilities and pricings from the corresponding endpoints. However, there is one more step we have to consider before. Notice the object `booking_parameter` which is part of the tour option:
 
 ```json
-"booking_parameter": [
-    {
-        "name": "language",
-        "mandatory": true
-    }
+"booking_parameter":[
+              {
+                "name":"language",
+                "mandatory":true
+              },
+              {
+                "name":"supplier_requested_question",
+                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
+                "mandatory":true
+              },
+              {
+                "name":"hotel",
+                "mandatory":true
+              }
 ]
 ```
 
@@ -280,6 +291,8 @@ This object defines additional information that needs to be passed in the `POST 
 ```
 
 So for this tour option, there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
+
+Also, It is important to introduce the `hotel` where we are going to stay during the day (e.g. for an activity with pick-up), as well as answer some questions required by our supplier. (If there is any question, they should be visible inside the `supplier_requested_question` field.
 
 
 ### Selecting the time slot and price
