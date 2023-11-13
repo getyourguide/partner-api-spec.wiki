@@ -784,7 +784,7 @@ We can assemble our request body for the POST request:
   }
 }
 ```
-If you would like to find more information on how our input validations are set for these questions, check Questions Validations page.
+To learn more about the input validations configured for these questions, please refer to the [Questions Validations](https://github.com/getyourguide/partner-api-spec/wiki/Questions-validations) page.
 For a successful booking, we get the following response:
 
 ```json
