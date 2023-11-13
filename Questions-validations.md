@@ -1,5 +1,7 @@
 # Participant Questions
 
+Questions needed to be answered by each participant (e.g. Adult) in the booking.
+
 | Question        | Validation Expected |
 | :-------------- |:-----------|
 | traveler_dietary_restrictions | value: String, max length: 500 |
