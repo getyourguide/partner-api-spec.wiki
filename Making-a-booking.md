@@ -140,75 +140,114 @@ However, if your objective is to solely access detailed information about a spec
 The response will look like this:
 ```json
 {
-	"_metadata": {
-		// ...
-	},
-	"data": {
-		"tours": [
-			{
-				"tour_id": 66985,
-				"tour_code": "deprecated",
-				"cond_language": [
-					"en",
-					"es",
-					"fr",
-					"de"
-				],
-				"title": "Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
-				"abstract": "Skip the cash desk line at the Paris Catacombs. Discover a darker side to the “City of Lights.” Descend beneath the streets of Paris and listen to commentary from your informative audio guide, available in 4 languages.",
-				"bestseller": false,
-				"certified": true,
-				"has_pick_up": false,
-				"overall_rating": 4.4974,
-				"number_of_ratings": 7000,
-				// ...
-				"tour_options": [
-					{
-						"option_id": 265866,
-						"tour_id": 66985,
-						"title": "Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
-						"description": "Tickets for under 18s must be bought on site.",
-						"meeting_point": "Please go directly with your voucher to the entrance of the catacombs.",
-						"duration": 1,
-						"duration_unit": "hour",
-						"cond_language": {
-							"language_audio": [
-								"es",
-								"en",
-								"fr",
-								"de"
-							],
-							"language_booklet": [],
-							"language_live": []
-						},
-						"booking_parameter": [
-							{
-								"name": "language",
-								"mandatory": true
-							}
-						],
-						"services": {
-							"prt": false,
-							"stl": true,
-							"wlc": false
-						},
-						"coordinate_type": "exact",
-						"coordinates": {
-							"lat": 48.83383930000001,
-							"long": 2.3321611000000075
-						},
-						"price": {
-							"values": {
-								"amount": 29
-							},
-							"description": "individual"
-						},
-						"free_sale": true
-					}
-				]
-			}
-		]
-	}
+  "_metadata":{
+    //...
+  },
+  "data":{
+    "tours":[
+      {
+        "tour_id":66985,
+        "tour_code":"deprecated",
+        "cond_language":[
+          "en",
+          "es",
+          "fr",
+          "de"
+        ],
+        "title":"Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
+        "abstract":"Skip the cash desk line at the Paris Catacombs. Discover a darker side to the “City of Lights.” Descend beneath the streets of Paris and listen to commentary from your informative audio guide, available in 4 languages.",
+        "bestseller":false,
+        "certified":true,
+        "has_pick_up":false,
+        "overall_rating":4.4974,
+        "number_of_ratings":7000,
+        "tour_options":[
+          {
+            "option_id":265866,
+            "tour_id":66985,
+            "title":"Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
+            "description":"Tickets for under 18s must be bought on site.",
+            "meeting_point":"Please go directly with your voucher to the entrance of the catacombs.",
+            "duration":1,
+            "duration_unit":"hour",
+            "cond_language":{
+              "language_audio":[
+                "es",
+                "en",
+                "fr",
+                "de"
+              ],
+              "language_booklet":[
+                
+              ],
+              "language_live":[
+                
+              ]
+            },
+            "booking_parameter":[
+              {
+                "name":"language",
+                "mandatory":true
+              },
+              {
+                "name":"supplier_requested_question",
+                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
+                "mandatory":true
+              },
+              {
+                "name":"hotel",
+                "mandatory":true
+              }
+            ],
+            "questions":{
+              "booking_questions":[
+                {
+                  "question":"booking_customer_accommodation",
+                  "description":"",
+                  "mandatory":true
+                }
+              ],
+              "participant_questions":[
+                {
+                  "question":"traveler_dates_of_birth",
+                  "description":"Please provide the dates of birth of everyone in your group.",
+                  "mandatory":true
+                },
+                {
+                  "question":"traveler_names",
+                  "description":"Please provide the full names of everyone in your group.",
+                  "mandatory":true
+                }
+              ],
+              "free_text_question":{
+                
+              },
+              "conduction_language":{
+                "mandatory":true
+              }
+            },
+            "services":{
+              "prt":false,
+              "stl":true,
+              "wlc":false
+            },
+            "coordinate_type":"exact",
+            "coordinates":{
+              "lat":48.83383930000001,
+              "long":2.3321611000000075
+            },
+            "price":{
+              "values":{
+                "amount":29
+              },
+              "description":"individual"
+            },
+            "free_sale":true
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
