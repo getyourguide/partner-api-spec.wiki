@@ -253,7 +253,7 @@ The response will look like this:
 
 ### Booking parameters (Deprecated)
 
-**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the ‘questions’ field for specifying booking details.**
+**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details.**
 
 This particular product only has one tour option, so we will just pick this one. With this `option_id` we can now fetch the availabilities and pricings from the corresponding endpoints. However, there is one more step we have to consider before. Notice the object `booking_parameter` which is part of the tour option:
 
@@ -631,6 +631,8 @@ Now we are almost ready to place our first booking into a cart. We only need to 
 * price = `retail_price` x (100 - `discount`)/100
 
 ### Posting a booking (Deprecated)
+
+**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details. If you are already making use of it, please continue to the next section.**
 
 We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
 
