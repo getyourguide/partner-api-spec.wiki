@@ -251,7 +251,7 @@ The response will look like this:
 }
 ```
 
-### Booking parameters (Deprecated, please use questions instead).
+### Booking parameters (Deprecated)
 
 **Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the ‘questions’ field for specifying booking details.**
 
@@ -630,7 +630,7 @@ Now we are almost ready to place our first booking into a cart. We only need to 
 
 * price = `retail_price` x (100 - `discount`)/100
 
-### Posting a booking
+### Posting a booking (Deprecated)
 
 We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
 
