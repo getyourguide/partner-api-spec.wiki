@@ -406,43 +406,43 @@ Example of pricing configuration found:
 
 ```json
 {
-	"options": [
-		{
-			"id": 265866,
-			"opening_hours": [
-				{
-					"from": "14:00",
-					"to": "18:00"
-				}
-			],
-			"time_slots": [
-				{
-					"date_time": "2023-03-24T00:00:00",
-					"price_breakdown": {
-						"price_summary": {
-							"retail_price": 100,
-							"currency": "EUR"
-						},
-						"individuals": [
-							{
-								"independently_bookable": true,
-								"max_age": 99,
-								"min_age": 13,
-								"price": {
-									"retail_price": 25,
-									"currency": "EUR"
-								},
-								"quantity": 4,
-								"category_id": 1,
-								"ticket_category": "adult"
-							}
-						]
-					},
-					"vacancies": 20
-				}
-			]
-		}
-	]
+  "options":[
+    {
+      "id":265866,
+      "opening_hours":[
+        {
+          "from":"14:00",
+          "to":"18:00"
+        }
+      ],
+      "time_slots":[
+        {
+          "date_time":"2023-03-24T00:00:00",
+          "price_breakdown":{
+            "price_summary":{
+              "retail_price":100,
+              "currency":"EUR"
+            },
+            "individuals":[
+              {
+                "independently_bookable":true,
+                "max_age":99,
+                "min_age":13,
+                "price":{
+                  "retail_price":25,
+                  "currency":"EUR"
+                },
+                "quantity":4,
+                "category_id":1,
+                "ticket_category":"adult"
+              }
+            ]
+          },
+          "vacancies":20
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -621,7 +621,7 @@ Our customer chooses the first time slot at `2021-12-26T11:00:00`, since there i
 }
 ```
 
-As a response we get the pricing objects for this tour option. There is the possibility for multiple pricing objects in a single tour option, notice that `pricing[]` is an array. This is why you need the `pricing_id` from the **/options/{option_id}/availabilities** endpoint, to select the correct one for the given time slot. Within a single pricing object we have we have different pricing categories. Pricing categories are basically PAX types (e.g. Adults, Children, Seniors ...). In this case we only have one option, Adults for a `retail_price` of 29 €. The `retail_price` and `net_price` are related like so:
+As a response, we get the pricing objects for this tour option. There is the possibility for multiple pricing objects in a single tour option, notice that `pricing[]` is an array. This is why you need the `pricing_id` from the **/options/{option_id}/availabilities** endpoint, to select the correct one for the given time slot. Within a single pricing object we have we have different pricing categories. Pricing categories are basically PAX types (e.g. Adults, Children, Seniors ...). In this case we only have one option, Adults for a `retail_price` of 29 €. The `retail_price` and `net_price` are related like so:
 
 * `net_price` = `retail_price` x (100 - your_commission_rate)/100
 
@@ -702,6 +702,111 @@ For a successful booking we get the following response:
 ```
 
 If anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
+
+### Posting a booking
+
+We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
+
+|Field|Value|Origin|
+|:---|:---|:---|
+|option_id|265866|/tours/{tour_id}/options|
+|date_time|2023-03-24T00:00:00|/tours/{tour_id}/price-breakdown|
+|category_id|1|/tours/{tour_id}/price-breakdown|
+|price|23.95|/tours/{tour_id}/price-breakdown|
+
+Also, we see that in order to book successfully this activity, the user needs to answer the three mandatory questions (booking_customer_accommodation, traveler_dates_of_birth, traveler_names) as well as the preferred conduction_language.
+
+When you've successfully gathered all the necessary information to proceed with a booking, you'll utilize the POST /bookings endpoint to make the reservation. During this stage, it's important to address the mandatory questions within the `questions` parameter. These questions are divided into two levels: **booking level** and **participant level**.
+
+Here's an example illustrating how the new structure works in practice:
+
+We can assemble our request body for the POST request:
+
+* `https://api.getyourguide.com/1/bookings`
+
+```json
+{
+  "base_data":{
+    "cnt_language":"en",
+    "currency":"eur"
+  },
+  "data":{
+    "booking":{
+      "bookable":{
+        "option_id":265866,
+        "datetime":"2021-12-26T11:00:00",
+        "price":56.40,
+        "categories":[
+          {
+            "category_id":1,
+            "number_of_participants":2
+          }
+        ],
+        "questions":{
+          "booking_questions":{
+            "booking_customer_accommodation":{
+              "value":"The Hoxton, Rome"
+            }
+          },
+          "participant_questions":[
+            {
+              "category_id":1,
+              "participant_answers":{
+                "traveler_date_of_birth":{
+                  "value":"1994-08-01"
+                },
+                "traveler_name":{
+                  "first_name":"John",
+                  "last_name":"Doe"
+                }
+              }
+            },
+            {
+              "category_id":1,
+              "participant_answers":{
+                "traveler_date_of_birth":{
+                  "value":"2000-09-28"
+                },
+                "traveler_name":{
+                  "first_name":"Mary",
+                  "last_name":"Doe"
+                }
+              }
+            }
+          ],
+          "conduction_language":{
+            "type":"language_audio",
+            "value":"en"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+For a successful booking, we get the following response:
+
+```json
+{
+    "_metadata": {
+        // ...
+    },
+    "data": {
+        "bookings": {
+            "shopping_cart_id": 290561411,
+            "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MX",
+            "booking_id": 170250302,
+            "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GX",
+            "status": "temp",
+            "return_code": 0
+        }
+    }
+}
+```
+
+If anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
+
 
 ### Some final remarks
 
