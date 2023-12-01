@@ -24,7 +24,7 @@ Each participant (e.g., an adult) must provide answers to the following question
 | traveler_shoe_sizes | amount: String max length: 5, unit: Enum values: "cm", "uk", "us", "eu" |
 | traveler_heights | amount: String max length: 5, unit: Enum values: "cm", "m", "ft" |
 
-# Booking Questions
+## Booking Questions
 
 This question must be answered once per booking.
 
