@@ -1,6 +1,6 @@
 # TL;DR
 
-For creating (POST) a booking, you need to fetch the following information for the request body:
+For creating a booking, you need to fetch the following information for the request body:
 
 - **tour_id**: request to `/tours/[tourId]` or `/tours`.
 - **option_id**: request to  `/tours` or `/tours/[tourId]/` or `/options/[optionId]`.
@@ -13,7 +13,7 @@ Then, use the above information to write the body of the POST request @ **/booki
 
 # Step by step
 
-In this guide, we will go through the whole booking flow for an imaginary customer. Even though the tutorial will be going into the details, it is impossible to reflect all the possibilities the API provides. Please use the [API specs](https://code.getyourguide.com/partner-api-spec/) for further reading.
+In this guide, we will go through the whole booking flow for an imaginary customer. Even though the tutorial will be going into the details, it is impossible to reflect all the API's possibilities. Please use the [API specs](https://code.getyourguide.com/partner-api-spec/) for further reading.
 
 
 ## Finding an activity
