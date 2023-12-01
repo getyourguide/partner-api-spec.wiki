@@ -296,7 +296,7 @@ Also, It is important to introduce the `hotel` where we are going to stay during
 
 ### Questions
 
-The new `questions` property allows you to include relevant questions for which answers are required during the booking process.
+The `questions` property allows you to include relevant questions for which answers are required during the booking process.
 
 Unlike the rigid `booking_parameter` structure, the questions property provides enhanced flexibility for crafting personalized questions, improves user experience through intuitive inquiries, allows easy adjustments as needs change without affecting core code, and offers a future-proof solution that evolves with advancing booking systems.
 
@@ -552,6 +552,8 @@ The total retail price is calculated as follows:
 `Total retail price = 1377 EUR = (172 EUR x 4 = pax_breakdown) + (689 EUR group_breakdown).`
 
 ### Selecting the time slot and price (Deprecated)
+
+Note: The information provided in this section is based on a deprecated functionality to retrieve pricing and availability and will no longer be supported. It is recommended to transition to use [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) and [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown).
 
 Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". To fetch the availabilities we call the [**/options/{option_id}/availabilities**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetAvailabilities) endpoint:
 
