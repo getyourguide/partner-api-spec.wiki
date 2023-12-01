@@ -1,4 +1,8 @@
-# Participant Questions
+# Questions parameter validations
+
+In the questions parameter, the partner must provide the questions the user needs to answer during the booking process. The questions are divided into two categories: Participant Questions and Booking Questions.
+
+## Participant Questions
 
 Each participant (e.g., an adult) must provide answers to the following questions during the booking process.
 
