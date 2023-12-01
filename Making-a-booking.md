@@ -2,17 +2,19 @@
 
 For creating (POST) a booking, you need to fetch the following information for the request body:
 
-- **tour_id**: query from `/tours/[tourId]` or `/tours`
-- **option_id**: query from  `/tours` or `/tours/[tourId]/` or `/options/[optionId]`
-- **date_time**: query from `/tours/[tourId]/price-breakdown`
-- **category_id**: query from `/tours/{tour_id}/price-breakdown`
-- **retail_price**: query from `/tours/{tour_id}/price-breakdown`.
+- **tour_id**: request to `/tours/[tourId]` or `/tours`.
+- **option_id**: request to  `/tours` or `/tours/[tourId]/` or `/options/[optionId]`.
+- **date_time**: request to `/tours/[tourId]/availability` to find a date and with this date, request to `/tours/[tourId]/price-breakdown` to find the correspondent **date_time** parameter.
+- **category_id**: request to `/tours/{tour_id}/price-breakdown`.
+- **retail_price**: request to `/tours/{tour_id}/price-breakdown`.
 
 Then use the above information to write the body of the POST request @ **/bookings**.
+
 
 # Step by step
 
 In this guide, we will go through the whole booking flow for an imaginary customer. Even though the tutorial will be going into the details, it is not possible to reflect all the possibilities the API provides in it. Please use the [API specs](https://code.getyourguide.com/partner-api-spec/) for further reading.
+
 
 ## Finding an activity
 
@@ -119,6 +121,7 @@ Let's say our imaginary customer conveniently would like to book the tour with t
 1. The booking and checkout process will happen via the GetYourGuide marketplace
 2. The booking and checkout process will happen via the API
 
+
 ## Option 1 - Booking and checkout via the GetYourGuide marketplace
 
 For **Option 1** we are basically done. We just redirect the customer to the URL that is provided in the `url` field of the API response, i.e.:
@@ -126,6 +129,7 @@ For **Option 1** we are basically done. We just redirect the customer to the URL
 * `https://www.getyourguide.com/paris-l16/paris-catacombs-skip-the-line-ticket-t66985/?partner_id=AABBCCDD&psrc=partner_api&currency=EUR`
 
 This URL links to the activity detail page on the GetYourGuide marketplace. It is automatically populated with your `partner_id` and the booking will be attributed to your account, so you will receive your commission. Pretty easy, right?
+
 
 ## Option 2 - Booking and checkout via the API
 
@@ -251,48 +255,6 @@ The response will look like this:
 }
 ```
 
-### Booking parameters (Deprecated)
-
-**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details.**
-
-This particular product only has one tour option, so we will just pick this one. With this `option_id` we can now fetch the availabilities and pricings from the corresponding endpoints. However, there is one more step we have to consider before. Notice the object `booking_parameter` which is part of the tour option:
-
-```json
-"booking_parameter":[
-              {
-                "name":"language",
-                "mandatory":true
-              },
-              {
-                "name":"supplier_requested_question",
-                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
-                "mandatory":true
-              },
-              {
-                "name":"hotel",
-                "mandatory":true
-              }
-]
-```
-
-This object defines additional information that needs to be passed in the `POST @ /bookings` request. We can see that for this tour option we need to pick a language. The available languages can be found in the object `cond_language`:
-
-```json
-"cond_language": {
-    "language_audio": [
-        "es",
-        "en",
-        "fr",
-        "de"
-    ],
-    "language_booklet": [],
-    "language_live": []
-}
-```
-
-So for this tour option, there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
-
-Also, It is important to introduce the `hotel` where we are going to stay during the day (e.g. for an activity with pick-up), as well as answer some questions required by our supplier. (If there is any question, they should be visible inside the `supplier_requested_question` field.
 
 ### Questions
 
@@ -347,6 +309,51 @@ Let’s remember from the example above, a small part of the tour option informa
 
 We see that in order to book successfully this activity, the user needs to answer the three mandatory questions (`booking_customer_accommodation`, `traveler_dates_of_birth`, `traveler_names`) as well as the preferred `conduction_language`.
 We will see how to pass the answer to these questions in the [**Posting a booking**](#posting-a-booking) section of this guide.
+
+
+### Booking parameters (Deprecated)
+
+**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details.**
+
+This particular product only has one tour option, so we will just pick this one. With this `option_id` we can now fetch the availabilities and pricings from the corresponding endpoints. However, there is one more step we have to consider before. Notice the object `booking_parameter` which is part of the tour option:
+
+```json
+"booking_parameter":[
+              {
+                "name":"language",
+                "mandatory":true
+              },
+              {
+                "name":"supplier_requested_question",
+                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
+                "mandatory":true
+              },
+              {
+                "name":"hotel",
+                "mandatory":true
+              }
+]
+```
+
+This object defines additional information that needs to be passed in the `POST @ /bookings` request. We can see that for this tour option we need to pick a language. The available languages can be found in the object `cond_language`:
+
+```json
+"cond_language": {
+    "language_audio": [
+        "es",
+        "en",
+        "fr",
+        "de"
+    ],
+    "language_booklet": [],
+    "language_live": []
+}
+```
+
+So for this tour option, there are audio guides in multiple languages available. We will see how to pass this information later in the [**Posting a booking**](#posting-a-booking) section of this guide.
+
+Also, It is important to introduce the `hotel` where we are going to stay during the day (e.g. for an activity with pick-up), as well as answer some questions required by our supplier. (If there is any question, they should be visible inside the `supplier_requested_question` field.
+
 
 ### Selecting the time slot and price
 
@@ -451,7 +458,7 @@ In the example above,  we calculate the total price for 4 adults. So, the `categ
 
 Additionally, the payload received from [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint may include information regarding any discounts available for the tour option. In this case, the discount percentage does not need to be applied to the retail price in `price_summary.retail_price` as the API is already calculating it.
 
-### Considerations when retrieving time slot and price.
+***Considerations when retrieving time slot and price:***
 
 If the price configuration is not found, we will provide an `unavailability_reason` payload, exposing why a valid pricing configuration couldn’t be found. So the customer needs to readjust the input parameters to retrieve a valid pricing configuration.
 
@@ -482,7 +489,8 @@ If the price configuration is not found, we will provide an `unavailability_reas
 
 If a valid pricing configuration is found, the calculated price will always be linked to the number of participants and the time slot. Different total retail prices may be calculated depending on the time slot. (e.g., for the same tour option, time slots may have different prices. because it might be that one timeslot has a discount and the other doesn't. In that case, the `retail_price` will be different).
 
-**Booking a group:**
+
+***Booking a group:***
 
 When booking a tour that offers group pricing, the total price of the activity must be calculated based on the number of participants in the group. To calculate the total price, you should first retrieve the available ticket categories for a tour option by calling the endpoint [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability). If the ticket category for the activity is "group", you can then proceed to calculate the total price based on the number of participants in the group.
 
@@ -550,6 +558,7 @@ Note: If the `additional_pax_breakdown` structure exists, it indicates that the 
 
 The total retail price is calculated as follows: 
 `Total retail price = 1377 EUR = (172 EUR x 4 = pax_breakdown) + (689 EUR group_breakdown).`
+
 
 ### Selecting the time slot and price (Deprecated)
 
@@ -632,78 +641,6 @@ Now we are almost ready to place our first booking into a cart. We only need to 
 
 * price = `retail_price` x (100 - `discount`)/100
 
-### Posting a booking (Deprecated)
-
-**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details. If you are already making use of it, please continue to the next section.**
-
-We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
-
-|Field|Value|Origin|
-|:---|:---|:---|
-|option_id|265866|/tours/{tour_id}/options|
-|date_time|2023-03-24T00:00:00|/tours/{tour_id}/price-breakdown|
-|category_id|1|/tours/{tour_id}/price-breakdown|
-|price|23.95|/tours/{tour_id}/price-breakdown|
-
-
-Additionally, we need to pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the name of the array in the `cond_language` object and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
-
-With this information, we can assemble our request body for the POST request:
-
-* `https://api.getyourguide.com/1/bookings`
-
-```json
-{
-    "base_data": {
-        "cnt_language": "en",
-        "currency": "eur"
-    },
-    "data": {
-        "booking": {
-            "bookable": {
-                "option_id": 265866,
-                "datetime": "2021-12-26T11:00:00",
-                "price": 28.20,
-                "categories": [
-                    {
-                        "category_id": 781254,
-                        "number_of_participants": 1
-                    }
-                ],
-                "booking_parameters": [
-                    {
-                        "name": "language",
-                        "value_1": "language_audio",
-                        "value_2": "en"
-                    }
-                ]
-            }
-        }
-    }
-}
-```
-
-For a successful booking we get the following response:
-
-```json
-{
-    "_metadata": {
-        // ...
-    },
-    "data": {
-        "bookings": {
-            "shopping_cart_id": 329056148,
-            "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MT",
-            "booking_id": 170250302,
-            "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GF",
-            "status": "temp",
-            "return_code": 0
-        }
-    }
-}
-```
-
-If anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
 
 ### Posting a booking
 
@@ -800,6 +737,80 @@ For a successful booking, we get the following response:
             "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MX",
             "booking_id": 170250302,
             "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GX",
+            "status": "temp",
+            "return_code": 0
+        }
+    }
+}
+```
+
+If anything does not work out (e.g. the price is not calculated correctly), you will receive an error response detailing which field contains invalid information.
+
+
+### Posting a booking (Deprecated)
+
+**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to transition to using the `questions` field for specifying booking details. If you are already making use of it, please continue to the next section.**
+
+We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
+
+|Field|Value|Origin|
+|:---|:---|:---|
+|option_id|265866|/tours/{tour_id}/options|
+|date_time|2023-03-24T00:00:00|/tours/{tour_id}/price-breakdown|
+|category_id|1|/tours/{tour_id}/price-breakdown|
+|price|23.95|/tours/{tour_id}/price-breakdown|
+
+
+Additionally, we need to pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the name of the array in the `cond_language` object and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
+
+With this information, we can assemble our request body for the POST request:
+
+* `https://api.getyourguide.com/1/bookings`
+
+```json
+{
+    "base_data": {
+        "cnt_language": "en",
+        "currency": "eur"
+    },
+    "data": {
+        "booking": {
+            "bookable": {
+                "option_id": 265866,
+                "datetime": "2021-12-26T11:00:00",
+                "price": 28.20,
+                "categories": [
+                    {
+                        "category_id": 781254,
+                        "number_of_participants": 1
+                    }
+                ],
+                "booking_parameters": [
+                    {
+                        "name": "language",
+                        "value_1": "language_audio",
+                        "value_2": "en"
+                    }
+                ]
+            }
+        }
+    }
+}
+```
+
+For a successful booking we get the following response:
+
+```json
+{
+    "_metadata": {
+        // ...
+    },
+    "data": {
+        "bookings": {
+            "shopping_cart_id": 329056148,
+            "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MT",
+            "booking_id": 170250302,
+            "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GF",
             "status": "temp",
             "return_code": 0
         }
