@@ -26,11 +26,5 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 `curl -H "Accept: application/json" -H "X-ACCESS-TOKEN: [YOUR TOKEN]" -X GET "https://api.getyourguide.com/1/tours/62484?cnt_language=en&currency=USD"`
 
-## Test System
-Please use the following test system during development: https://api.testing20.gygtest.com.
-
-- Test data can be sent to the system (e.g. bookings). The system database gets reset periodically.
-- Emails are blocked from being sent in the testing environment.
-
 ## Request Limitation
 The default rate limit is 120 calls per minute. Once the rate limit is reached, all subsequent calls will be blocked for 5 minutes. GetYourGuide also monitors API traffic and warns about excessive usage in relation to bookings being made. We encourage to access the API in real-time; please do not scrape the API in an attempt to cache its output.
