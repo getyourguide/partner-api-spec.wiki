@@ -19,12 +19,9 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
-|  | /{version}/options/{option_id}/pricings **(Deprecated)**  |
-|  | /{version}/options/{option_id}/availabilities **(Deprecated)**  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
-|  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
 |  | /{version}/tours/{tour_id}/availability |
 |  | /{version}/tours/{tour_id}/price-breakdown |
 |  | /{version}/tours/{tour_id}/options  |
@@ -41,12 +38,9 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
-|  | /{version}/options/{option_id}/pricings **(Deprecated)**  |
-|  | /{version}/options/{option_id}/availabilities **(Deprecated)**  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
-|  | /{version}/tours/{tour_id}/availabilities **(Deprecated)** |
 |  | /{version}/tours/{tour_id}/availability |
 |  | /{version}/tours/{tour_id}/price-breakdown |
 |  | /{version}/tours/{tour_id}/options  |
