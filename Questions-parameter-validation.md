@@ -9,20 +9,20 @@ Each participant (e.g., an adult) must provide answers to the following question
 | Question        | Validation Expected |
 | :-------------- |:-----------|
 | traveler_dietary_restrictions | value: String max length: 500 |
-| traveler_diving_levels | value: String max length: 500 |
-| traveler_driver_licenses | value: String max length: 500 |
-| traveler_skill_levels | value: String max length: 500 |
+| traveler_diving_level | value: String max length: 500 |
+| traveler_driver_license | value: String max length: 500 |
+| traveler_skill_level | value: String max length: 500 |
 | traveler_id_details | value: String max length: 500 |
 | traveler_passport_details | value: String max length: 500 |
-| traveler_id_numbers | value: String max length: 45 |
-| traveler_passport_numbers | value: String max length: 18 |
-| traveler_ages | value: String max length: 3 |
-| traveler_children_ages | value: String max length: 3 |
-| traveler_names | first_name: String max length: 45 with Latin characters (letters), last_name: String max length: 45 with Latin characters (letters) |
-| traveler_dates_of_birth | value: String Format: “Y-m-d” |
-| traveler_weights | amount: String max length: 5, unit: Enum values: "kg", "lb" |
-| traveler_shoe_sizes | amount: String max length: 5, unit: Enum values: "cm", "uk", "us", "eu" |
-| traveler_heights | amount: String max length: 5, unit: Enum values: "cm", "m", "ft" |
+| traveler_id_number | value: String max length: 45 |
+| traveler_passport_number | value: String max length: 18 |
+| traveler_age | value: String max length: 3 |
+| traveler_children_age | value: String max length: 3 |
+| traveler_name | first_name: String max length: 45 with Latin characters (letters), last_name: String max length: 45 with Latin characters (letters) |
+| traveler_date_of_birth | value: String Format: “Y-m-d” |
+| traveler_weight | amount: String max length: 5, unit: Enum values: "kg", "lb" |
+| traveler_shoe_size | amount: String max length: 5, unit: Enum values: "cm", "uk", "us", "eu" |
+| traveler_height | amount: String max length: 5, unit: Enum values: "cm", "m", "ft" |
 
 ## Booking Questions
 
