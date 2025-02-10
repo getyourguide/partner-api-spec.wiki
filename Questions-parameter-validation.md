@@ -30,12 +30,12 @@ This question must be answered once per booking.
 
 | Question        | Validation Expected | Description |
 | :-------------- |:-----------|:-----------------
-| booking_child_safety_seat | value: String max length: 500 |
-| booking_cruise_details | value: String max length: 500 |
-| booking_drop_off_address | value: String max length: 500 |
+| booking_child_safety_seat | value: String max length: 500 | Please provide the number of child safety seats needed
+| booking_cruise_details | value: String max length: 500 | Please provide your ship name and details about your arrival and departure
+| booking_drop_off_address | value: String max length: 500 | Please provide the address where you want to be dropped off
 | booking_medical_conditions | value: String max length: 500 |
 | booking_mobility_issues | value: String max length: 500 |
 | booking_shipping_address | value: String max length: 500 |
 | booking_wheelchair | value: String max length: 500 |
 | booking_customer_accommodation | value: String max length: 500 |
-| booking_flight_details | flight_number: String max length: 10, time_of_arrival: String max length: 10 | your group's flight details
+| booking_flight_details | flight_number: String max length: 10, time_of_arrival: String max length: 10 | Please provide your group's flight details
