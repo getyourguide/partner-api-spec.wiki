@@ -8,10 +8,10 @@ Each participant (e.g., an adult) must provide answers to the following question
 
 | Question        | Validation Expected | Description |
 | :-------------- |:-----------| :-----------------
-| traveler_dietary_restrictions | value: String max length: 500 |
-| traveler_diving_level | value: String max length: 500 |
-| traveler_driver_license | value: String max length: 500 |
-| traveler_skill_level | value: String max length: 500 |
+| traveler_dietary_restrictions | value: String max length: 500 | Please provide info about any dietary restrictions 
+| traveler_diving_level | value: String max length: 500 | Please provide the wetsuit size, diving level, certification number, number of dives completed, and date of last dive, for everyone in your group
+| traveler_driver_license | value: String max length: 500 | Please provide the driver’s license details of all drivers
+| traveler_skill_level | value: String max length: 500 | Please provide the skill level (beginner, intermediate, or advanced) of everyone in your group.
 | traveler_id_details | value: String max length: 500 |
 | traveler_passport_details | value: String max length: 500 |
 | traveler_id_number | value: String max length: 45 |
@@ -21,7 +21,7 @@ Each participant (e.g., an adult) must provide answers to the following question
 | traveler_name | first_name: String max length: 45 with Latin characters (letters), last_name: String max length: 45 with Latin characters (letters) |
 | traveler_date_of_birth | value: String Format: “Y-m-d” |
 | traveler_weight | amount: String max length: 5, unit: Enum values: "kg", "lb" |
-| traveler_shoe_size | amount: String max length: 5, unit: Enum values: "cm", "uk", "us", "eu" |
+| traveler_shoe_size | amount: String max length: 5, unit: Enum values: "cm", "uk", "us", "eu" | Please provide the shoe size of everyone in your group
 | traveler_height | amount: String max length: 5, unit: Enum values: "cm", "m", "ft" |
 
 ## Booking Questions
