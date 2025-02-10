@@ -28,8 +28,8 @@ Each participant (e.g., an adult) must provide answers to the following question
 
 This question must be answered once per booking.
 
-| Question        | Validation Expected |
-| :-------------- |:-----------|
+| Question        | Validation Expected | Description |
+| :-------------- |:-----------|:-----------------
 | booking_child_safety_seat | value: String max length: 500 |
 | booking_cruise_details | value: String max length: 500 |
 | booking_drop_off_address | value: String max length: 500 |
