@@ -6,7 +6,7 @@ In the questions parameter, the partner must provide the questions the user need
 
 Each participant (e.g., an adult) must provide answers to the following questions during the booking process.
 
-| Question        | Validation Expected |
+| Question        | Validation Expected | Description
 | :-------------- |:-----------|
 | traveler_dietary_restrictions | value: String max length: 500 |
 | traveler_diving_level | value: String max length: 500 |
