@@ -38,4 +38,4 @@ This question must be answered once per booking.
 | booking_shipping_address | value: String max length: 500 |
 | booking_wheelchair | value: String max length: 500 |
 | booking_customer_accommodation | value: String max length: 500 |
-| booking_flight_details | flight_number: String max length: 10, time_of_arrival: String max length: 10 |
+| booking_flight_details | flight_number: String max length: 10, time_of_arrival: String max length: 10 | your group's flight details
