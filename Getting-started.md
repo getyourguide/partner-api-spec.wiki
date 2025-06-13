@@ -22,6 +22,28 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | cnt_language | Definition of the content language as a two letter language code (ISO 639-1 specification). Available are: da, de, en, es, fr, it, nl, no, pl, pt, fi, sv, ru, ja |
 | currency | Definition of the currency used for pricing as a three letter currency code (ISO 4217 specification). Available are: AED, ARS, AUD, BGN, CAD, CHF, CLP, CNY, COP, CZK, DKK, EGP, EUR, GBP, HKD, HRK, HUF, IDR, ILS, INR, JPY, KRW, MAD, MXN, MYR, NOK, NZD, PHP, PLN, RON, RUB, SEK, SGD, THB, TRY, UAH, USD, UYU, VND, ZAR |
 
+## Available languages:
+
+| Language Code | Locale Code |
+| ------------- | ----------- |
+| da | da-DK |
+| de | de-DE |
+| en | en-US |
+| es | es-ES |
+| fr | fr-FR |
+| it | it-IT |
+| nl | nl-NL |
+| no | no-NO |
+| pl | pl-PL |
+| pt | pt-PT |
+| fi | fi-FI |
+| sv | sv-SE |
+| ru | ru-RU |
+| ja | ja-JP |
+| ko | ko-KR |
+| ar | ar-EG |
+| xx | en-GB |
+| tw | zh-TW |
 
 
 **Using curl, a valid GET request is:**
