@@ -69,7 +69,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 ## Available languages:
 
-| Language Code | Locale Code |
+| Language Code _(cnt_language)_ | Corresponding Locale Code |
 | ------------- | ----------- |
 | da | da-DK |
 | de | de-DE |
