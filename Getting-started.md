@@ -87,8 +87,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | ja | ja-JP |
 | ko | ko-KR |
 | ar | ar-EG |
-| xx | en-GB |
-| tw | zh-TW |
+| zh-hant | zh-TW |
 
 
 **Using curl, a valid GET request is:**
