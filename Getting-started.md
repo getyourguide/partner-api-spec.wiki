@@ -16,6 +16,10 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 
 **Because the API is stateless, each API GET request should at least include the following two query parameters:**
+| URL Query Parameter | Explanation                                        |
+|---------------------|----------------------------------------------------|
+| currency            | The currencies in which prices should be displayed. |
+| cnt_language        | The language in which content should be displayed. |  
 
 ## Supported currencies:
 
