@@ -23,7 +23,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 ## Supported currencies:
 
-| Currency Code | Currency Name          | Symbol |
+| Currency Code _(currency)_ | Currency Name          | Symbol |
 |---------------|------------------------|--------|
 | AED           | United Arab Emirates Dirham | د.إ    |
 | ARS           | Argentine Peso         | $      |
