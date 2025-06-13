@@ -17,10 +17,51 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 **Because the API is stateless, each API GET request should at least include the following two query parameters:**
 
-| Parameters        | Description |
-| -------------- |:-----------:|
-| cnt_language | Definition of the content language as a two letter language code (ISO 639-1 specification). Available are: da, de, en, es, fr, it, nl, no, pl, pt, fi, sv, ru, ja |
-| currency | Definition of the currency used for pricing as a three letter currency code (ISO 4217 specification). Available are: AED, ARS, AUD, BGN, CAD, CHF, CLP, CNY, COP, CZK, DKK, EGP, EUR, GBP, HKD, HRK, HUF, IDR, ILS, INR, JPY, KRW, MAD, MXN, MYR, NOK, NZD, PHP, PLN, RON, RUB, SEK, SGD, THB, TRY, UAH, USD, UYU, VND, ZAR |
+## Supported currencies:
+
+| Currency Code | Currency Name          | Symbol |
+|---------------|------------------------|--------|
+| AED           | United Arab Emirates Dirham | د.إ    |
+| ARS           | Argentine Peso         | $      |
+| AUD           | Australian Dollar      | $      |
+| BGN           | Bulgarian Lev          | лв     |
+| CAD           | Canadian Dollar        | $      |
+| CHF           | Swiss Franc            | CHF    |
+| CLP           | Chilean Peso           | $      |
+| CNY           | Chinese Yuan           | ¥      |
+| COP           | Colombian Peso         | $      |
+| CZK           | Czech Koruna           | Kč     |
+| DKK           | Danish Krone           | kr     |
+| EGP           | Egyptian Pound         | £      |
+| EUR           | Euro                   | €      |
+| GBP           | British Pound Sterling | £      |
+| HKD           | Hong Kong Dollar       | $      |
+| HRK           | Croatian Kuna          | kn     |
+| HUF           | Hungarian Forint       | Ft     |
+| IDR           | Indonesian Rupiah      | Rp     |
+| ILS           | Israeli New Shekel     | ₪      |
+| INR           | Indian Rupee           | ₹      |
+| JPY           | Japanese Yen           | ¥      |
+| KRW           | South Korean Won       | ₩      |
+| MAD           | Moroccan Dirham        | د.م.   |
+| MXN           | Mexican Peso           | $      |
+| MYR           | Malaysian Ringgit      | RM     |
+| NOK           | Norwegian Krone        | kr     |
+| NZD           | New Zealand Dollar     | $      |
+| PHP           | Philippine Peso        | ₱      |
+| PLN           | Polish Zloty           | zł     |
+| RON           | Romanian Leu           | lei    |
+| RUB           | Russian Ruble          | ₽      |
+| SEK           | Swedish Krona          | kr     |
+| SGD           | Singapore Dollar       | $      |
+| THB           | Thai Baht              | ฿      |
+| TRY           | Turkish Lira           | ₺      |
+| UAH           | Ukrainian Hryvnia      | ₴      |
+| USD           | United States Dollar   | $      |
+| UYU           | Uruguayan Peso         | $      |
+| VND           | Vietnamese Dong        | ₫      |
+| ZAR           | South African Rand     | R      |
+
 
 ## Available languages:
 
