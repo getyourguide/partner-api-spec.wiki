@@ -37,5 +37,5 @@ This question must be answered once per booking.
 | booking_mobility_issues | value: String max length: 500 | Please provide any mobility requirements.
 | booking_shipping_address | value: String max length: 500 | Please provide a mailing address.
 | booking_wheelchair | value: String max length: 500 | Please provide any wheelchair access requirements.
-| booking_customer_accommodation | value: String max length: 500 | Please provide the address where the group would like to be picked up.
+| booking_pick_up_location | full_address: String max length: 500, coordinates: mandatory latitude and longitude valid values | Address to be picked up from tour option pick_up_location field.
 | booking_flight_details | flight_number: String max length: 10, time_of_arrival: String max length: 10 | Please provide your group's flight details
