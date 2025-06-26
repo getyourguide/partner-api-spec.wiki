@@ -188,21 +188,6 @@ The response will look like this:
                 
               ]
             },
-            "booking_parameter":[
-              {
-                "name":"language",
-                "mandatory":true
-              },
-              {
-                "name":"supplier_requested_question",
-                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
-                "mandatory":true
-              },
-              {
-                "name":"hotel",
-                "mandatory":true
-              }
-            ],
             "questions":{
               "booking_questions":[
                 {
@@ -260,7 +245,7 @@ The response will look like this:
 
 The `questions` property allows you to include relevant questions for which answers are required during the booking process.
 
-Unlike the rigid `booking_parameter` structure, the questions property provides enhanced flexibility for crafting personalized questions, improves user experience through intuitive inquiries, allows easy adjustments as needs change without affecting core code, and offers a future-proof solution that evolves with advancing booking systems.
+The questions property provides enhanced flexibility for crafting personalized questions, improves user experience through intuitive inquiries, allows easy adjustments as needs change without affecting core code, and offers a future-proof solution that evolves with advancing booking systems.
 
 Let's delve into the four key components that constitute the questions parameter:
 
@@ -309,50 +294,6 @@ Let’s remember from the example above, a small part of the tour option informa
 
 We see that to book this activity successfully. The user needs to answer the three mandatory questions (`booking_customer_accommodation`, `traveler_dates_of_birth`, `traveler_names`) as well as the preferred `conduction_language`.
 We will see how to pass the answer to these questions in the [**Posting a booking**](#posting-a-booking) section of this guide.
-
-
-### Booking parameters (Deprecated)
-
-**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to use the `questions` field to specify booking details.**
-
-This particular product only has one tour option so we will pick this one. With this `option_id`, we can now fetch the availabilities and pricings from the corresponding endpoints. However, there is one more step we have to consider before. Notice the object `booking_parameter`, which is part of the tour option:
-
-```json
-"booking_parameter":[
-              {
-                "name":"language",
-                "mandatory":true
-              },
-              {
-                "name":"supplier_requested_question",
-                "description":" Please provide the dates of birth of everyone in your group and the full names of everyone in your group.",
-                "mandatory":true
-              },
-              {
-                "name":"hotel",
-                "mandatory":true
-              }
-]
-```
-
-This object defines additional information that needs to be passed in the `POST @ /bookings` request. We can see that we need to pick a language for this tour option. The available languages can be found in the object `cond_language`:
-
-```json
-"cond_language": {
-    "language_audio": [
-        "es",
-        "en",
-        "fr",
-        "de"
-    ],
-    "language_booklet": [],
-    "language_live": []
-}
-```
-
-So, this tour option has audio guides in multiple languages available. We will see how to pass this information later in this guide's [**Posting a booking**](#posting-a-booking) section.
-
-Also, It is important to introduce the `hotel` where we will stay during the day (e.g., for an activity with pick-up), as well as answer some questions required by our supplier. (If there is any question, they should be visible inside the `supplier_requested_question` field.
 
 
 ### Selecting the time slot and price
@@ -655,80 +596,6 @@ For a successful booking, we get the following response:
             "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MX",
             "booking_id": 170250302,
             "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GX",
-            "status": "temp",
-            "return_code": 0
-        }
-    }
-}
-```
-
-If anything does not work out (e.g., the price is incorrectly calculated), you will receive an error response detailing which field contains invalid information.
-
-
-### Posting a booking (Deprecated)
-
-**Note: The information provided in this section is based on a deprecated feature and will no longer be supported. It is recommended to use the `questions` field to specify booking details. If you already use it, please continue to the next section.**
-
-We now have all the necessary information to POST a booking. As a reminder, we got the following pieces of information:
-
-|Field|Value|Origin|
-|:---|:---|:---|
-|option_id|265866|/tours/{tour_id}/options|
-|date_time|2023-03-24T00:00:00|/tours/{tour_id}/price-breakdown|
-|category_id|1|/tours/{tour_id}/price-breakdown|
-|price|23.95|/tours/{tour_id}/price-breakdown|
-
-
-Additionally, we must pass the `booking_parameter` `"language"` to the booking. Note that `value_1` is the array's name in the `cond_language` object, and `value_2` is the actual language. All other possible booking parameters only require `value_1` to contain the required information. 
-
-With this information, we can assemble our request body for the POST request:
-
-* `https://api.getyourguide.com/1/bookings`
-
-```json
-{
-    "base_data": {
-        "cnt_language": "en",
-        "currency": "eur"
-    },
-    "data": {
-        "booking": {
-            "bookable": {
-                "option_id": 265866,
-                "datetime": "2021-12-26T11:00:00",
-                "price": 28.20,
-                "categories": [
-                    {
-                        "category_id": 781254,
-                        "number_of_participants": 1
-                    }
-                ],
-                "booking_parameters": [
-                    {
-                        "name": "language",
-                        "value_1": "language_audio",
-                        "value_2": "en"
-                    }
-                ]
-            }
-        }
-    }
-}
-```
-
-For a successful booking, we get the following response:
-
-```json
-{
-    "_metadata": {
-        // ...
-    },
-    "data": {
-        "bookings": {
-            "shopping_cart_id": 329056148,
-            "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MT",
-            "booking_id": 170250302,
-            "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GF",
             "status": "temp",
             "return_code": 0
         }
