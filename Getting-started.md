@@ -71,27 +71,27 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 | Language Code _(cnt_language)_ | Corresponding Locale Code |
 | ------------- | ----------- |
+| ar | ar-EG |
+| ca | ca-ES |
 | da | da-DK |
 | de | de-DE |
 | en | en-US |
 | es | es-ES |
+| et | et-EE |
+| fi | fi-FI |
 | fr | fr-FR |
 | it | it-IT |
+| ja | ja-JP |
+| ko | ko-KR |
+| lt | lt-LT |
+| lv | lv-LV |
 | nl | nl-NL |
 | no | no-NO |
 | pl | pl-PL |
 | pt | pt-PT |
-| fi | fi-FI |
-| sv | sv-SE |
 | ru | ru-RU |
-| ja | ja-JP |
-| ko | ko-KR |
-| ar | ar-EG |
+| sv | sv-SE |
 | zh-hant | zh-TW |
-| ca | ca-ES |
-| lt | lt-LT |
-| et | et-EE |
-| lv | lv-LV |
 
 
 **Using curl, a valid GET request is:**
