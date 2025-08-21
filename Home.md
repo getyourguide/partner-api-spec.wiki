@@ -45,6 +45,33 @@ Send your token in the `X-ACCESS-TOKEN` header; all requests must be made over T
 
 See the **Access levels** page for the exact endpoint matrix.
 
+## Stay Up-To-Date by Subscribing to RSS Feeds
+
+### How to Subscribe to Repository Updates
+
+Stay up-to-date with the latest changes to the GetYourGuide Partner API Specification by subscribing to the repository's RSS feed.
+
+#### Adding the RSS Feed to Your Reader
+
+1. Copy the RSS feed URL for the repository:
+   ```
+   https://github.com/getyourguide/partner-api-spec/commits.atom
+   ```
+
+2. Open your preferred RSS reader and add this URL as a new subscription
+
+#### Alternative Subscription Methods
+
+- **Watch the Repository**: Click the "Watch" button at the top of the [repository page](https://github.com/getyourguide/partner-api-spec) to receive notifications through GitHub
+
+#### Benefits
+
+- Receive immediate notifications when changes are made to the API specification
+- Stay informed about breaking changes and new features
+- Never miss important updates that might affect your integration
+
+For questions about the Partner API, please refer to the documentation or contact the partner support team.
+
 ## Documentation map
 
 | Section | Purpose |
