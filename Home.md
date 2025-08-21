@@ -67,10 +67,9 @@ Stay up-to-date with the latest changes to the GetYourGuide Partner API Specific
 #### Benefits
 
 - Receive immediate notifications when changes are made to the API specification
-- Stay informed about breaking changes and new features
+- Stay informed about breaking changes and new features. Please rest assured that you will receive additional communications, and have enough time for implementing any breaking changes.
 - Never miss important updates that might affect your integration
 
-For questions about the Partner API, please refer to the documentation or contact the partner support team.
 
 ## Documentation map
 
