@@ -21,7 +21,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | currency            | The currencies in which prices should be displayed. |
 | cnt_language        | The language in which content should be displayed. |  
 
-## Supported currencies:
+## Supported currencies to display content in:
 
 | Currency Code _(currency)_ | Currency Name          | Symbol |
 |---------------|------------------------|--------|
@@ -65,6 +65,20 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | UYU           | Uruguayan Peso         | $      |
 | VND           | Vietnamese Dong        | ₫      |
 | ZAR           | South African Rand     | R      |
+
+## Supported currencies to pay (checkout) in:
+| Currency Code _(currency)_ | Currency Name          | Symbol |
+|---------------|------------------------|--------|
+| AED           | United Arab Emirates Dirham | د.إ    |
+| AUD           | Australian Dollar      | $      |
+| CAD           | Canadian Dollar        | $      |
+| CHF           | Swiss Franc            | CHF    |
+| EUR           | Euro                   | €      |
+| GBP           | British Pound Sterling | £      |
+| NZD           | New Zealand Dollar     | $      |
+| PLN           | Polish Zloty           | zł     |
+| SEK           | Swedish Krona          | kr     |
+| USD           | United States Dollar   | $      |
 
 
 ## Available languages:
