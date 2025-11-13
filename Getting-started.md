@@ -94,6 +94,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | et | et-EE |
 | fi | fi-FI |
 | fr | fr-FR |
+| he | he-IL |
 | it | it-IT |
 | ja | ja-JP |
 | ko | ko-KR |
