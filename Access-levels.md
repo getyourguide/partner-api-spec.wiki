@@ -6,7 +6,6 @@ There is a different set of endpoints available for each access level.
 | Level        | Available Endpoints |
 | :-------------- |:-----------|
 | **BASIC/LIMITED_READ** | /configuration/{version}  |
-|  | /{version}/configuration/privileges  |
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/tours  |
@@ -15,7 +14,6 @@ There is a different set of endpoints available for each access level.
 | Level        | Available Endpoints |
 | :-------------- |:-----------|
 | **READ** | /configuration/{version} |
-|  | /{version}/configuration/privileges  |
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
@@ -30,7 +28,6 @@ There is a different set of endpoints available for each access level.
 | :-------------- |:-----------|
 | **BOOKING** | /configuration/{version} |
 |  |/{version}/configuration/payment  |
-|  | /{version}/configuration/privileges  |
 |  | /{version}/bookings  |
 |  | /{version}/bookings/{booking_hash}  |
 |  | /{version}/carts  |
