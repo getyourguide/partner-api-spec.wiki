@@ -91,11 +91,13 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | da | da-DK |
 | de | de-DE |
 | en | en-US |
+| el | el-GR |
 | es | es-ES |
 | et | et-EE |
 | fi | fi-FI |
 | fr | fr-FR |
 | he | he-IL |
+| hr | hr-HR |
 | hu | hu-HU | 
 | id | id-ID |
 | it | it-IT |
@@ -108,8 +110,10 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | pl | pl-PL |
 | pt | pt-PT |
 | ru | ru-RU |
+| sk | sk-SK |
 | ro | ro-RO |
 | sv | sv-SE |
+| tr | tr-TR |
 | zh-hant | zh-TW |
 
 
