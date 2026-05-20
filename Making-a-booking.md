@@ -596,6 +596,7 @@ For a successful booking, we get the following response:
             "shopping_cart_hash": "XD93MUY6LTAJKUZHI2F9KHYYWS40T4MX",
             "booking_id": 170250302,
             "booking_hash": "7N1WE8IQU3PI4QJXH1LLSMCDAMJ4QS2GX",
+            "reservation_expires_at": "2023-09-01T12:00:00Z",
             "status": "temp",
             "return_code": 0
         }
@@ -604,6 +605,10 @@ For a successful booking, we get the following response:
 ```
 
 If anything does not work out (e.g., the price is incorrectly calculated), you will receive an error response detailing which field contains invalid information.
+
+### Holding time and confirming the cart                                                                              
+                                                                                                                      
+When `POST /bookings` returns `"status": "temp"`, the inventory is held for a limited time only. If the booking is not finalized before `reservation_expires_at`, the temporary booking is automatically released and the slot may be sold to another customer.
 
 
 ### Some final remarks
