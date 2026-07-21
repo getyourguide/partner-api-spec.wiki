@@ -348,7 +348,7 @@ Once the customer has selected all the elements they wish to book, we can determ
 
 * `https://api.getyourguide.com/1/tours/66985/price-breakdown`
 
-After sending the request, the API will respond with a detailed breakdown of the final retail price for all available time slots grouped by tour option. Each time slot will include the total retail price in `price_summary` if a valid pricing configuration is found or a specific unavailability reason in `unavailability_reason` if the tour option cannot be booked at that particular time slot with the configuration provided.
+After sending the request, the API will respond with a detailed breakdown of the final retail price for all available time slots grouped by tour option. Each time slot will include the total retail price in `price_summary` if a valid pricing configuration is found or a specific unavailability reason in `unavailability_reason` if the tour option cannot be booked at that particular time slot with the configuration provided. Every time slot also includes `min_participants` and `max_participants` — the participant range the slot can be booked for. These are returned whether or not the slot is currently bookable, so you can check the required group size up front (and correct a `not_enough_participants` result) before booking.
 
 Example of pricing configuration found:
 
@@ -366,6 +366,8 @@ Example of pricing configuration found:
       "time_slots":[
         {
           "date_time":"2023-03-24T00:00:00",
+          "min_participants":1,
+          "max_participants":20,
           "price_breakdown":{
             "price_summary":{
               "retail_price":100,
@@ -417,6 +419,8 @@ If the price configuration is not found, we will provide an `unavailability_reas
 			"time_slots": [
 				{
 					"date_time": "2023-03-08T00:00:00",
+					"min_participants": 2,
+					"max_participants": 15,
 					"unavailability_reason": {
 						"reason_group": "no_availability"
 					},
