@@ -1,4 +1,4 @@
-This GetYourGuide Partner API provides access to GetYourGuide’s marketplace for tours and activities. 
+This GetYourGuide Partner API provides access to GetYourGuide’s marketplace for tours and activities.
 It has a RESTful interface and uses the JSON media format. Access is secured via SSL and an API access token.
 
 ## Connecting to the API
@@ -9,17 +9,18 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 **Two headers are required to be passed with each request:**
 
 | Headers        | Description |
-| -------------- |:-----------:|
+| -------------- | ----------- |
 | X-ACCESS-TOKEN | An API access token used for authentication, provided by GetYourGuide. |
 | Accept | The media type which are acceptable for the response. Set to `application/json` |
 
 
 
 **Because the API is stateless, each API GET request should at least include the following two query parameters:**
+
 | URL Query Parameter | Explanation                                        |
 |---------------------|----------------------------------------------------|
-| currency            | The currencies in which prices should be displayed. |
-| cnt_language        | The language in which content should be displayed. |  
+| currency            | ISO 4217. The currency in which prices are returned. |
+| cnt_language        | ISO 639. The language in which text content is returned. |
 
 ## Supported currencies to display content in:
 
@@ -67,6 +68,7 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 | ZAR           | South African Rand     | R      |
 
 ## Supported currencies to pay (checkout) in:
+
 | Currency Code _(currency)_ | Currency Name          | Symbol |
 |---------------|------------------------|--------|
 | AED           | United Arab Emirates Dirham | د.إ    |
@@ -83,37 +85,42 @@ The base URL for accessing version 1 of the API is: https://api.getyourguide.com
 
 ## Available languages:
 
+Pass the language code as `cnt_language`. The locale is the content locale that code resolves to.
+
 | Language Code _(cnt_language)_ | Corresponding Locale Code |
 | ------------- | ----------- |
-| ar | ar-EG |
+| ar | ar-SA |
 | ca | ca-ES |
 | cs | cs-CZ |
 | da | da-DK |
 | de | de-DE |
-| en | en-US |
 | el | el-GR |
+| en | en-US |
 | es | es-ES |
 | et | et-EE |
 | fi | fi-FI |
 | fr | fr-FR |
 | he | he-IL |
 | hr | hr-HR |
-| hu | hu-HU | 
+| hu | hu-HU |
 | id | id-ID |
 | it | it-IT |
 | ja | ja-JP |
 | ko | ko-KR |
 | lt | lt-LT |
 | lv | lv-LV |
+| ms | ms-MY |
 | nl | nl-NL |
 | no | no-NO |
 | pl | pl-PL |
-| pt | pt-PT |
+| pt | pt-BR |
+| ro | ro-RO |
 | ru | ru-RU |
 | sk | sk-SK |
-| ro | ro-RO |
 | sv | sv-SE |
+| th | th-TH |
 | tr | tr-TR |
+| zh | zh-CN |
 | zh-hant | zh-TW |
 
 
