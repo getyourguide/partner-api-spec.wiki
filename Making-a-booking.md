@@ -298,7 +298,14 @@ We will see how to pass the answer to these questions in the [**Posting a bookin
 
 ### Selecting the time slot and price
 
-Before we can fetch the retail price, we need to know the exact time slot the customer wants. This is because prices are bound to the individual time slots of a given `option_id`. Please understand that all other prices, such as the one from the **/tours** endpoint, are not the final retail price and should be displayed as "from XX.YY EUR". 
+Prices are bound to the individual time slots of a given option_id, so fetching the final retail price takes two calls, in this order:
+
+1. /tours/{tour_id}/availability returns the available dates, ticket categories, add-ons and the overall participant range for the tour. It does not return time slots or any price.
+2. /tours/{tour_id}/price-breakdown takes the customer's selection (date, participants per category, add-ons) and returns, for every time slot of every tour option on that date, either the final retail price or the reason it can't be booked.
+
+All other prices, such as the one from the /tours endpoint, are not the final retail price and should be displayed as "from XX.YY EUR".
+
+Step 1: Fetch availabilities 
 
 To fetch the availabilities we call the [**/tours/{tour_id}/availability**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-availability) endpoint:
 
@@ -343,6 +350,8 @@ And get this response:
 ```
 The available dates and categories for a tour can be found in the payload above. In the example provided, the customer can select for the given tour only **adult** as the available ticket category and the dates **"2023-03-16"** or **"2023-03-17"** as available dates (We will provide you with all available dates for a tour over the next 16 months).
 Additionally, customers can select an add-on for the tour (e.g., Add-on “Free drinks” with id: 1934).
+
+Step 2: Get the time slots and final price
 
 Once the customer has selected all the elements they wish to book, we can determine the final retail price as well as the price breakdown by sending a request to [**/tours/{tour_id}/price-breakdown**](https://code.getyourguide.com/partner-api-spec/#/Tours/tours-by-id-price-breakdown) endpoint:
 
