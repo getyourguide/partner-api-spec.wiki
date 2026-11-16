@@ -18,6 +18,7 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
+|  | /{version}/reviews/tour/{tour_id}  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
@@ -29,6 +30,7 @@ There is a different set of endpoints available for each access level.
 | :-------------- |:-----------|
 | **MASTER_BILL** | /configuration/{version} |
 |  |/{version}/configuration/payment  |
+|  | /{version}/availabilities/status/changes  |
 |  | /{version}/bookings  |
 |  | /{version}/bookings/{booking_hash}  |
 |  | /{version}/carts  |
@@ -36,6 +38,7 @@ There is a different set of endpoints available for each access level.
 |  | /{version}/categories  |
 |  | /{version}/categories/{category_id}  |
 |  | /{version}/options/{option_id}  |
+|  | /{version}/reviews/tour/{tour_id}  |
 |  | /{version}/suppliers/{supplier_id}  |
 |  | /{version}/tours  |
 |  | /{version}/tours/{tour_id}  |
