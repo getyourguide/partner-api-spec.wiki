@@ -27,7 +27,7 @@ There is a different set of endpoints available for each access level.
 
 | Level        | Available Endpoints |
 | :-------------- |:-----------|
-| **BOOKING** | /configuration/{version} |
+| **MASTER_BILL** | /configuration/{version} |
 |  |/{version}/configuration/payment  |
 |  | /{version}/bookings  |
 |  | /{version}/bookings/{booking_hash}  |
@@ -49,4 +49,4 @@ Some GET requests have the option to pass the query parameter `preformatted`, wh
 | :-------------- |:-----------|
 | **BASIC/LIMITED_READ** | teaser  |
 | **READ** | teaser, full, home |
-| **BOOKING** | teaser, full, home |
+| **MASTER_BILL** | teaser, full, home |
