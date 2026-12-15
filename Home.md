@@ -78,6 +78,7 @@ Stay up-to-date with the latest changes to the GetYourGuide Partner API Specific
 | **Getting Started** | Headers, base URL, currencies, languages, rate limits |
 | **Access levels** | Which endpoints are unlocked per tier |
 | **Making a booking** | Step-by-step tutorial & sample payloads |
+| **Pickup areas** | Pickup areas, their shapes, and how to answer the pickup question |
 | **Image formats** | Available sizes for responsive media |
 | **Questions parameter** | Schema for passenger & booking questions |
 

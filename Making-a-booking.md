@@ -141,6 +141,8 @@ Ensure you include the parameter `preformatted` with the value `home` when reque
 
 However, if your objective is to solely access detailed information about a specific tour option, utilize [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById) endpoint.
 
+Pickup areas come with their shape (`geometry`) only from [**/tours/{tour_id}/options**](https://code.getyourguide.com/partner-api-spec/#/Tours/ToursByIdOptions) and [**/options/{option_id}**](https://code.getyourguide.com/partner-api-spec/#/Options/OptionsGetById). See [Pickup areas](https://github.com/getyourguide/partner-api-spec/wiki/Pickup-areas).
+
 The response will look like this:
 ```json
 {
@@ -189,13 +191,7 @@ The response will look like this:
               ]
             },
             "questions":{
-              "booking_questions":[
-                {
-                  "question":"booking_customer_accommodation",
-                  "description":"",
-                  "mandatory":true
-                }
-              ],
+              "booking_questions":[],
               "participant_questions":[
                 {
                   "question":"traveler_dates_of_birth",
@@ -263,13 +259,7 @@ Let’s remember from the example above, a small part of the tour option informa
   "option_id":265866,
   "title":"Paris: Catacombs Skip-the-Cash-Desk Ticket with Audio Guide",
   "questions":{
-    "booking_questions":[
-      {
-        "question":"booking_customer_accommodation",
-        "description":"",
-        "mandatory":true
-      }
-    ],
+    "booking_questions":[],
     "participant_questions":[
       {
         "question":"traveler_dates_of_birth",
@@ -292,8 +282,10 @@ Let’s remember from the example above, a small part of the tour option informa
 }
 ```
 
-We see that to book this activity successfully. The user needs to answer the three mandatory questions (`booking_customer_accommodation`, `traveler_dates_of_birth`, `traveler_names`) as well as the preferred `conduction_language`.
+We see that to book this activity successfully. The user needs to answer the two mandatory questions (`traveler_dates_of_birth`, `traveler_names`) as well as the preferred `conduction_language`.
 We will see how to pass the answer to these questions in the [**Posting a booking**](#posting-a-booking) section of this guide.
+
+If an option picks travelers up, its `booking_questions` also include `booking_pick_up_location`, together with the deprecated `booking_customer_accommodation`. Answer `booking_pick_up_location` only. See [Pickup areas](https://github.com/getyourguide/partner-api-spec/wiki/Pickup-areas#answering-the-pickup-question).
 
 
 ### Selecting the time slot and price
@@ -525,7 +517,7 @@ We now have all the necessary information to POST a booking. As a reminder, we g
 |category_id|1|/tours/{tour_id}/price-breakdown|
 |price|23.95|/tours/{tour_id}/price-breakdown|
 
-Also, to book this activity successfully, the user needs to answer the three mandatory questions (booking_customer_accommodation, traveler_dates_of_birth, traveler_names) and the preferred conduction_language.
+Also, to book this activity successfully, the user needs to answer the two mandatory questions (traveler_dates_of_birth, traveler_names) and the preferred conduction_language.
 
 When you've successfully gathered all the necessary information to proceed with a booking, you'll utilize the POST /bookings endpoint to make the reservation. It's important to address the mandatory questions within the `questions` parameter during this stage. These questions are divided into two levels: **booking level** and **participant level**.
 
@@ -554,11 +546,6 @@ We can assemble our request body for the POST request:
           }
         ],
         "questions":{
-          "booking_questions":{
-            "booking_customer_accommodation":{
-              "value":"The Hoxton, Rome"
-            }
-          },
           "participant_questions":[
             {
               "category_id":1,
@@ -595,6 +582,8 @@ We can assemble our request body for the POST request:
   }
 }
 ```
+This option asks no booking-level questions. When an option does, put the answers under `booking_questions`, next to `participant_questions`. [Pickup areas](https://github.com/getyourguide/partner-api-spec/wiki/Pickup-areas#answering-the-pickup-question) shows the pickup answer.
+
 To learn more about the input validations configured for these questions, please refer to the [Questions Validations](https://github.com/getyourguide/partner-api-spec/wiki/Questions-parameter-validation) page.
 For a successful booking, we get the following response:
 
