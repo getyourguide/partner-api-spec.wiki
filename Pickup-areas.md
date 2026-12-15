@@ -16,7 +16,7 @@ Read pickup areas from `GET /tours/{tour_id}/options` or `GET /options/{option_i
 | `name` | Short name, e.g. "Manhattan". Can be empty. |
 | `full_address` | Longer label. Can describe the whole pickup region rather than this area. Can be null. |
 | `coordinates` | A reference point for the area. It is not guaranteed to be inside `geometry`. Can be null. |
-| `bounding_box` | The rectangle around the area. `POST /bookings` checks the pickup point against it. Can be null; then there is no `geometry` either. |
+| `bounding_box` | The rectangle around the area. When the pickup question is mandatory, `POST /bookings` checks the pickup point against it. Can be null; then there is no `geometry` either. |
 | `geometry` | The area's shape, as a GeoJSON Polygon. |
 
 `geometry` is GeoJSON:
@@ -76,7 +76,7 @@ To show the whole pickup zone, draw the `geometry` of every area.
 
 A place is served when it is inside the outline of at least one area's `geometry`, and not inside one of that area's holes.
 
-`POST /bookings` checks the point against `bounding_box`, not `geometry` yet. So it also accepts points outside the drawn shape, such as a point between the polygons of a split shape. This may be tightened, so check the point against `geometry` before you book: a point outside it is outside the area the supplier serves.
+When the pickup question is mandatory, `POST /bookings` checks the point against `bounding_box`, not `geometry` yet. So it also accepts points outside the drawn shape, such as a point between the polygons of a split shape. This may be tightened, so check the point against `geometry` before you book: a point outside it is outside the area the supplier serves.
 
 ## Answering the pickup question
 
@@ -98,9 +98,10 @@ When the question has `mandatory: true`, `POST /bookings` checks the answer:
 - `full_address` is not blank and has at most 2,000 characters. `lat` and `long` are present and in range.
 - `from_areas` with `areas`: the point is inside at least one area's `bounding_box`. An area without a complete `bounding_box` matches no point.
 - `from_locations` with `locations`: the point matches the `coordinates` of one of the `locations`, to within 0.00001 degrees.
-- No `pick_up_location`, or no `areas` or `locations` for its `type`: the point is not matched against areas or locations.
+- `type` is null or any other value: the point is checked as above against whichever of `areas` or `locations` is set. With both or neither set, it is not matched against either.
+- No `pick_up_location`, or `type` is `from_areas` or `from_locations` without that list: the point is not matched against areas or locations.
 - Every option: the point is within 1,500 km of the activity.
 
-If one of these checks fails, the request fails with `400` and error code `351`.
+If one of these checks fails, the request fails with `400` and error code `351`. If the activity has no location to measure from, the request fails with `503`.
 
-When the question has `mandatory: false`, `POST /bookings` does not check the answer.
+When the question has `mandatory: false`, or the option does not ask it, `POST /bookings` only checks that `coordinates` has `lat` and `long` and that they are in range. Otherwise the request fails with `400` and error code `351`.
