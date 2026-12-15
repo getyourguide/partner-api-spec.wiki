@@ -5,6 +5,8 @@ Some options pick travelers up. The option's `pick_up_location` says where, and 
 - `from_locations`: fixed pickup points in `locations`. The traveler picks one.
 - `from_areas`: areas in `areas`. The traveler can be picked up anywhere inside one of them.
 
+`type` can be null, and `areas` or `locations` can be missing. A location has `name`, `full_address` and `coordinates`. Each of them can be null.
+
 Read pickup areas from `GET /tours/{tour_id}/options` or `GET /options/{option_id}`. Only these two endpoints return `geometry`. `GET /tours` and `GET /tours/{tour_id}` never do.
 
 ## Reading an area
@@ -12,9 +14,9 @@ Read pickup areas from `GET /tours/{tour_id}/options` or `GET /options/{option_i
 | Field | What it is |
 | --- | --- |
 | `name` | Short name, e.g. "Manhattan". Can be empty. |
-| `full_address` | Longer label. Can describe the whole pickup region rather than this area. |
-| `coordinates` | A reference point for the area. It is not guaranteed to be inside `geometry`. |
-| `bounding_box` | The rectangle around the area. `POST /bookings` checks the pickup point against it. |
+| `full_address` | Longer label. Can describe the whole pickup region rather than this area. Can be null. |
+| `coordinates` | A reference point for the area. It is not guaranteed to be inside `geometry`. Can be null. |
+| `bounding_box` | The rectangle around the area. `POST /bookings` checks the pickup point against it. Can be null; then there is no `geometry` either. |
 | `geometry` | The area's shape, as a GeoJSON Polygon. |
 
 `geometry` is GeoJSON:
@@ -65,7 +67,7 @@ Shapes can make these responses much larger. Send an `Accept-Encoding` header (f
 A supplier's shape can have several polygons. It is returned as one area per polygon:
 
 - Each area's `geometry` is its own polygon.
-- The first area keeps the original `coordinates`, and its `bounding_box` covers the whole shape. So it can be larger than its `geometry`.
+- The first area keeps the original `coordinates`. Its `bounding_box` is the original area's box, so it can be larger than its `geometry`. If the original area has no box, it is the rectangle around its polygon.
 - Each other area has its polygon's center as `coordinates` and the rectangle around its polygon as `bounding_box`.
 
 To show the whole pickup zone, draw the `geometry` of every area.
@@ -93,9 +95,12 @@ When the question has `mandatory: true`, `POST /bookings` checks the answer:
 
 - An answer is required. With no answer, the request fails with `400` and error code `351`.
 - Answering both questions fails with `400` and error code `359`.
-- `from_areas` with `areas`: the point is inside at least one area's `bounding_box`.
+- `full_address` is not blank and has at most 2,000 characters. `lat` and `long` are present and in range.
+- `from_areas` with `areas`: the point is inside at least one area's `bounding_box`. An area without a complete `bounding_box` matches no point.
 - `from_locations` with `locations`: the point matches the `coordinates` of one of the `locations`, to within 0.00001 degrees.
 - No `pick_up_location`, or no `areas` or `locations` for its `type`: the point is not matched against areas or locations.
 - Every option: the point is within 1,500 km of the activity.
 
-If a point check fails, the request fails with `400` and error code `351`.
+If one of these checks fails, the request fails with `400` and error code `351`.
+
+When the question has `mandatory: false`, `POST /bookings` does not check the answer.
